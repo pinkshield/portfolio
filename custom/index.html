@@ -157,6 +157,14 @@
     .hero.contact .cr-list li { padding: 1px 0; }
     .hero.contact .back-top { margin-top: 4px; }
   }
+  /* 11-30 표지 맞춤(가로 화면): 1536×730에서 판이 88px 넘침 → 끝 장과 같은 방법(판 위아래 = 메뉴 · 쪽수 띠 높이, 버튼 4개 한 줄)으로 한 화면에 */
+  @media (orientation: landscape) and (min-width: 760px) {
+    .hero:not(.contact) .hero-panel { padding-top: calc(var(--top-h, 96px) + 6px); padding-bottom: calc(var(--bar-h, 72px) + 6px); padding-right: 4vw; }
+    .hero:not(.contact) .hero-copy { max-width: 620px; }
+    .hero:not(.contact) .hero-copy > .mt-7 { margin-top: 20px; }
+    .hero:not(.contact) .hero-copy > .flex { gap: 8px; flex-wrap: nowrap; }
+    .hero:not(.contact) .hero-copy > .flex .btn { padding: 9px 13px; font-size: 13.5px; white-space: nowrap; }
+  }
   .contact .credits { padding: 16px 20px; }
   .contact .cr-list li { padding: 6px 0; }
   .contact .cr-mail a { font-size: 19px; }
@@ -969,7 +977,7 @@ function ContactSlide({ profile, projects, goProject, endImg }) {
           <div className="eyebrow">CREDITS · {T('page.nav-contact')}</div>
           {/* ✏️ 11-30 끝 장 각인 문구(건우 님 글) — 표지 한 줄 정체성(profile.headline)을 되풀이하지 않습니다 */}
           <h2 className="h-big text-4xl xl:text-5xl mt-4 leading-tight">플레이어로 시작해<br />숫자로 끝맺는 개발자,<br />윤건우입니다.</h2>
-          <p className="mt-4 text-base xl:text-lg font-bold leading-snug" style={{ color: 'var(--ink)' }}>AI와 역할을 나눠 빠르게 프로토타이핑하고, 플레이 테스트와 로그로 끝까지 검증합니다. 바쁜 시간 내어 끝까지 봐 주셔서 감사합니다.</p>
+          <p className="mt-4 text-base xl:text-lg font-bold leading-snug" style={{ color: 'var(--ink)' }}>AI와 역할을 나눠 프로토타이핑하고, 플레이 테스트와 로그로 끝까지 검증합니다. 바쁜 시간 내어 끝까지 봐 주셔서 감사합니다.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {mail && <a className="btn btn-fill" href={mail}>✉ 메일 보내기</a>}
             <a className="btn btn-line" href={SUMMARY_PDF.href} download={SUMMARY_PDF.name} title={SUMMARY_PDF.title}>⬇ <span className="lbl-full">포트폴리오 요약 PDF</span><span className="lbl-short">요약 PDF</span><span className="lbl-m">요약 PDF</span></a>

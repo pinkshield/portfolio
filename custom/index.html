@@ -311,6 +311,17 @@
   .ai-rows li > button:hover { color: var(--accent); }
   .ai-rows code, .ai-card code { font-size: .92em; color: var(--ink); }
   @media (max-width: 1023px) { .ai-rows li { grid-template-columns: 1fr; gap: 2px; } .ai-rows li.head { display: none; } }
+  /* 11-30 화면 맞춤: 1536×730에서 이 장만 185px 스크롤(0.753배 필요 < 하한 0.78) → 여백 · 칸 비율만 줄여 0.82배로 들어가게(글은 그대로) */
+  @media (min-width: 1024px) {
+    .ai-lead { margin-top: 10px; }
+    .ai-grid.mt-6 { margin-top: 16px; }
+    .ai-card { padding: 14px 18px; }
+    .ai-card p { margin-top: 6px; line-height: 1.6; }
+    .ai-rows.mt-5 { margin-top: 14px; }
+    .ai-rows li { grid-template-columns: 150px 1fr 1.3fr 132px; gap: 14px; padding: 5px 0; }
+    .ai-rows li.head { padding: 8px 0 6px; }
+    .ai-rows .go { min-height: 30px; }
+  }
 
   /* 다음 장 이름 버튼(11-26) — 처음 온 사람에게 다음 장이 있다는 것을 보여 줌 */
   .next-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; max-width: 340px; padding: 0 14px; border: 1px solid var(--line2); border-radius: var(--pill); background: rgb(17 17 17 / .7); color: var(--ink); font-size: 13px; font-weight: 600; }
@@ -886,7 +897,7 @@ function AiWaySlide({ ai, projects, goProject }) {
         <div className="eyebrow">HOW I WORK WITH AI</div>
         <h2 className="h-big text-3xl md:text-4xl mt-3">AI와 일하는 방식<span className="accent">.</span></h2>
         {ai.lead && <p className="ai-lead">{ai.lead}</p>}
-        <div className={`grid gap-4 mt-6 ${ai.cards.length > 1 ? 'md:grid-cols-3' : ''}`}>
+        <div className={`ai-grid grid gap-4 mt-6 ${ai.cards.length > 1 ? 'md:grid-cols-3' : ''}`}>
           {ai.cards.map((c) => (
             <article key={c.title} className="card ai-card">
               <h3>{c.title}</h3>

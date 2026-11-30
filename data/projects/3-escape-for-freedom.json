@@ -416,6 +416,21 @@
         ]
       },
       {
+        "key": "cat-code",
+        "chapter": "traps",
+        "layout": "code",
+        "tab": "구현",
+        "title": {"text": "코드에서 보기 — 갈 수 없는 공은 쫓지 않는다", "verbatim": true},
+        "lead": {
+          "text": "고양이가 쫓다가 이 검사에서 걸리면 다시 돌아다니고, 공이 정해 둔 거리(`ballMoveToRearm`)보다 더 움직일 때까지 다시 쫓지 않습니다.",
+          "verbatim": true
+        },
+        "sectionPath": ["4. 함정 — 튕기고, 밀치고, 가속한다", "4-1. 튕기고, 밀치고, 가속하는 함정 세 가지"],
+        "points": [{"label": "", "text": "그래서 소파 밑처럼 닿을 수 없는 공 앞에서 제자리걸음을 하지 않습니다.", "verbatim": true}],
+        "visuals": [{"kind": "code", "n": 1, "fp": "// CatController.TrySetDestination (210~239행 발췌)"}],
+        "edited": true
+      },
+      {
         "key": "cushion-choice",
         "chapter": "traps",
         "layout": "full",
@@ -580,6 +595,26 @@
           {"label": "안 된 것", "text": "함정을 자세하게 설명하지 않고 요청해서, 받은 코드에 문제가 생겨 고치는 데 시간이 들었습니다.", "verbatim": true}
         ],
         "visuals": [{"kind": "table", "n": 1, "fp": "함정|받은 코드|플레이하며 직접 고친 것"}]
+      },
+      {
+        "key": "fall-fix-code",
+        "chapter": "ai-collab",
+        "layout": "code",
+        "tab": "구현",
+        "title": {"text": "코드에서 보기 — 낙하 횟수 버그 수정", "verbatim": true},
+        "lead": {"text": "낙하 횟수 버그 1건은 제가 찾았고, AI에게 수정을 요청해 반영했습니다(10-06 커밋 8243d89).", "verbatim": true},
+        "sectionPath": ["9. 결과와 개선 계획", "9-2. 문제 해결"],
+        "points": [
+          {"label": "피드백", "text": "공이 떨어져도 낙하 횟수가 오르지 않고 타격 횟수가 올랐습니다 (제가 찾음)", "verbatim": true},
+          {"label": "원인", "text": "바닥 리셋(ResetPlaforms)이 낙하가 아니라 타격을 세는 RecordMove()를 불렀습니다", "verbatim": true},
+          {
+            "label": "고친 것",
+            "text": "AI에게 수정을 요청해, RecordFall()로 바꾸고 공을 되돌리기 전에 세게 했습니다 (10-06 커밋 8243d89)",
+            "verbatim": true
+          }
+        ],
+        "visuals": [{"kind": "code", "n": 1, "fp": "// ResetPlaforms.OnTriggerEnter (12~24행 발췌, 8243d89 뒤)"}],
+        "edited": true
       },
       {
         "key": "ai-prompts",
@@ -964,6 +999,6 @@
         "visuals": [{"kind": "table", "n": 1, "fp": "함정|받은 코드|플레이하며 직접 고친 것"}]
       }
     ],
-    "applied": "e0d2b412e0a368c1"
+    "applied": "393636329ea112e6"
   }
 }

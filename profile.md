@@ -11,8 +11,8 @@
 - 한 줄 정체성: AI와 역할을 나눠, 기획부터 플레이 테스트까지 게임을 끝까지 만드는 유니티 개발자
 - 이메일: pinkshield303@gmail.com
 - GitHub: https://github.com/pinkshield
-- 기타 링크: 포트폴리오 https://pinkshield.github.io/portfolio/ · 유튜브 재생 목록 https://youtube.com/playlist?list=PLC1OGS-fz_Y8
-  <!-- ✏️ 11-30 4 더함(건우 님 11-30 답 — 재생 목록 주소의 si= 뒤 추적 값은 뺐습니다) -->
+- 기타 링크: 포트폴리오 https://pinkshield.github.io/portfolio/ · 유튜브 재생 목록 https://www.youtube.com/watch?v=kPjbouM2AXg&list=PLC1OGS-fz_Y8
+  <!-- ✏️ 11-30 4 더함 · 주소는 건우 님 11-30 두 번째 답(재생 목록 첫 영상부터 여는 주소) -->
 
 ## 자기소개
 

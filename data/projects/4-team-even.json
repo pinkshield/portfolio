@@ -435,6 +435,25 @@
         "edited": true
       },
       {
+        "key": "drop-code",
+        "chapter": "supply",
+        "layout": "code",
+        "tab": "구현",
+        "title": {"text": "코드에서 보기 — 다섯 검사가 지켜지는 곳", "verbatim": true},
+        "lead": null,
+        "sectionPath": ["4-3. 주울 수 있는 곳에만 보급이 떨어진다 — 낙하 지점 찾기 (값싼 검사부터, 길 찾기는 마지막)"],
+        "points": [
+          {
+            "label": "",
+            "text": "값싼 검사(①②③)에서 걸리면 `continue`로 바로 다음 후보로 넘어가므로, `CalculatePath`는 앞의 넷을 모두 통과한 후보만 부릅니다.",
+            "verbatim": true
+          },
+          {"label": "", "text": "`wrongLayer`·`tooHigh` 같은 숫자가 탈락 사유별 횟수입니다.", "verbatim": true}
+        ],
+        "visuals": [{"kind": "code", "n": 1, "fp": "// SupplyDropper.TryFindGroundPoint (231~278행 발췌)"}],
+        "edited": true
+      },
+      {
         "key": "ground-choice",
         "chapter": "supply",
         "layout": "full",
@@ -626,6 +645,24 @@
           {"label": "명중이 아니라 예고(Windup) 순간에 공격음", "text": "플레이어에게 공격이 온다는 정보를 미리 주기 위한 장치입니다.", "verbatim": true}
         ],
         "visuals": [{"kind": "mermaid", "n": 2, "fp": "sequenceDiagram"}]
+      },
+      {
+        "key": "emitter-code",
+        "chapter": "sound",
+        "layout": "code",
+        "tab": "구현",
+        "title": {"text": "5-5. 새 몬스터도 표만 채우면 소리가 난다 — 다른 파트 코드의 동작을 고치지 않고 소리 붙이기", "verbatim": true},
+        "lead": {"text": "몬스터 프리팹에 이미터가 없어도 `AddComponent`로 붙이기 때문에, 몬스터 담당 팀원의 프리팹을 열지 않아도 됩니다.", "verbatim": true},
+        "sectionPath": ["5-5. 새 몬스터도 표만 채우면 소리가 난다 — 다른 파트 코드의 동작을 고치지 않고 소리 붙이기"],
+        "points": [
+          {
+            "label": "① GameSoundRouter",
+            "text": "몬스터가 생기면(`MonsterSpawnedEvent`) 그 몬스터에 이미터를 붙입니다. 보스는 구조가 달라 따로 처리합니다",
+            "verbatim": true
+          }
+        ],
+        "visuals": [{"kind": "code", "n": 1, "fp": "// GameSoundRouter.OnEnable (102행) · GameSoundRouter.Combat."}],
+        "edited": true
       },
       {
         "key": "player-emitter",
@@ -1523,7 +1560,7 @@
         "visuals": [{"kind": "table", "n": 1, "fp": "AI가 만든 것|틀린 곳|찾은 방법|바꾼 규칙|절"}]
       }
     ],
-    "applied": "a8df918f333008f5"
+    "applied": "f103c7d44982da59"
   },
   "generatedAt": "2026-11-25"
 }

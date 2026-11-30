@@ -274,11 +274,87 @@
       "visuals": [{"kind": "mermaid", "n": 2, "fp": "sequenceDiagram"}],
       "after": "arch-map",
       "group": "split-arch-boss"
+    },
+    {
+      "key": "drop-code",
+      "after": "drop-point-table",
+      "chapter": "supply",
+      "layout": "code",
+      "tab": "구현",
+      "title": {
+        "text": "코드에서 보기 — 다섯 검사가 지켜지는 곳",
+        "verbatim": true
+      },
+      "lead": null,
+      "sectionPath": [
+        "4-3. 주울 수 있는 곳에만 보급이 떨어진다 — 낙하 지점 찾기 (값싼 검사부터, 길 찾기는 마지막)"
+      ],
+      "points": [
+        {
+          "label": "",
+          "text": "값싼 검사(①②③)에서 걸리면 `continue`로 바로 다음 후보로 넘어가므로, `CalculatePath`는 앞의 넷을 모두 통과한 후보만 부릅니다.",
+          "verbatim": true
+        },
+        {
+          "label": "",
+          "text": "`wrongLayer`·`tooHigh` 같은 숫자가 탈락 사유별 횟수입니다.",
+          "verbatim": true
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "code",
+          "n": 1,
+          "fp": "// SupplyDropper.TryFindGroundPoint (231~278행 발췌)"
+        }
+      ]
+    },
+    {
+      "key": "emitter-code",
+      "after": "emitter",
+      "chapter": "sound",
+      "layout": "code",
+      "tab": "구현",
+      "title": {
+        "text": "5-5. 새 몬스터도 표만 채우면 소리가 난다 — 다른 파트 코드의 동작을 고치지 않고 소리 붙이기",
+        "verbatim": true
+      },
+      "lead": {
+        "text": "몬스터 프리팹에 이미터가 없어도 `AddComponent`로 붙이기 때문에, 몬스터 담당 팀원의 프리팹을 열지 않아도 됩니다.",
+        "verbatim": true
+      },
+      "sectionPath": [
+        "5-5. 새 몬스터도 표만 채우면 소리가 난다 — 다른 파트 코드의 동작을 고치지 않고 소리 붙이기"
+      ],
+      "points": [
+        {
+          "label": "① GameSoundRouter",
+          "text": "몬스터가 생기면(`MonsterSpawnedEvent`) 그 몬스터에 이미터를 붙입니다. 보스는 구조가 달라 따로 처리합니다",
+          "verbatim": true
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "code",
+          "n": 1,
+          "fp": "// GameSoundRouter.OnEnable (102행) · GameSoundRouter.Combat."
+        }
+      ]
     }
   ],
   "hide": [],
   "editModePortfolio": [
-    {"field": "highlight.title", "section": "4-3. 주울 수 있는 곳에만 보급이 떨어진다 — 낙하 지점 찾기 (값싼 검사부터, 길 찾기는 마지막)", "value": "플레이어가 갈 수 있는 곳에만 보급 상자 떨어뜨리기", "from": "주울 수 있는 곳에만 보급이 떨어진다"},
-    {"field": "highlight.what", "section": "4-4. 지금 필요한 보급이 더 잘 나온다 — 상황에 따라 바뀌는 확률", "value": "보급 종류마다 정해 둔 기본 확률에 현재 상황에 맞는 배율을 곱해, 지금 필요한 보급이 더 자주 나오게 합니다.", "from": "최종 가중치 = 테이블 기본 Weight × 상황 배율로, 지금 필요한 보급이 더 잘 나오게 합니다."}
+    {
+      "field": "highlight.title",
+      "section": "4-3. 주울 수 있는 곳에만 보급이 떨어진다 — 낙하 지점 찾기 (값싼 검사부터, 길 찾기는 마지막)",
+      "value": "플레이어가 갈 수 있는 곳에만 보급 상자 떨어뜨리기",
+      "from": "주울 수 있는 곳에만 보급이 떨어진다"
+    },
+    {
+      "field": "highlight.what",
+      "section": "4-4. 지금 필요한 보급이 더 잘 나온다 — 상황에 따라 바뀌는 확률",
+      "value": "보급 종류마다 정해 둔 기본 확률에 현재 상황에 맞는 배율을 곱해, 지금 필요한 보급이 더 자주 나오게 합니다.",
+      "from": "최종 가중치 = 테이블 기본 Weight × 상황 배율로, 지금 필요한 보급이 더 잘 나오게 합니다."
+    }
   ]
 }

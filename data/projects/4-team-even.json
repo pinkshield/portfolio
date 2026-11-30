@@ -175,12 +175,12 @@
       "라운드 종료 강화: 강화를 3종 → 8종으로 늘리고 등급 카드를 넣은 개편 뒤, 플레이어가 강해지는 경험을 더 크게 체감할 수 있었습니다"
     ],
     "regrets": [
-      "검증 범위: 이번에는 게임 안의 동작을 직접 플레이와 로그(투하 확률·탈락 사유)로 확인하는 데 집중했습니다",
+      "구조: 사운드 코드가 팀 규칙(코어만 거치기)과 달리 보스 · 플레이어 클래스를 직접 참조합니다. 동작은 플레이와 로그로 확인했지만, 구조는 마감 뒤 코드를 대조(11-24)해서야 찾았습니다",
       "몬스터 급증 판정이 소환 수만 보고 처치 속도는 보지 않습니다",
       "군중전 소음을 막으려고 타격음을 총알 타격음 하나로 정리해, 몬스터 종류별 차이가 없습니다"
     ],
     "plans": [
-      "AI가 만든 코드를 '확인할 가설'로 보고, 코드 리뷰와 디버그 기록으로 구조까지 확인합니다",
+      "AI가 만든 코드를 '확인할 가설'로 보고, 파트 경계를 넘는 참조가 있는지 코드 리뷰에서 함께 확인합니다",
       "필드에 살아 있는 몬스터 수를 기준으로 급증을 판정합니다",
       "몬스터 피부 종류에 따라 타격음을 나눠 생동감을 더합니다"
     ]
@@ -351,9 +351,9 @@
         "chapter": "arch",
         "layout": "visual",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 파트끼리 서로 모른다", "verbatim": true},
+        "title": {"text": "3-3. 파트 사이 연결 방식 — 직접 부르지 않고 이벤트로 주고받는다", "verbatim": true},
         "lead": {"text": "규칙은 파트가 HybridShooter.Core에만 의존하고, 서로 통신할 때는 세 가지 중 하나를 쓰는 것입니다.", "verbatim": true},
-        "sectionPath": ["3-3. 약속 — 파트끼리 서로 모른다"],
+        "sectionPath": ["3-3. 파트 사이 연결 방식 — 직접 부르지 않고 이벤트로 주고받는다"],
         "points": [
           {
             "label": "",
@@ -415,7 +415,7 @@
           },
           {
             "label": "실패 사유를 종류별로 세는 이유",
-            "text": "플레이 테스트 중에는 어떤 상자가 왜 실패했는지 눈으로 확인하기 어려워, 사유별 횟수를 경고로 남겼습니다(4-6).",
+            "text": "플레이 테스트 중에는 어떤 상자가 왜 실패했는지 눈으로 확인하기 어려워, 사유별 횟수를 경고로 남겼습니다.",
             "verbatim": true
           }
         ],
@@ -582,7 +582,7 @@
           {"label": "", "text": "이 세 갈래 구분은 AI가 설계 문서(SoundSystemRefactor_v3.md §4)에서 정리한 것입니다.", "verbatim": true},
           {
             "label": "",
-            "text": "제가 직접 고른 것은 플레이어 소리가 나지 않던 버그(11-02) 때, 몬스터처럼 플레이어에도 라우터가 이미터를 자동으로 붙이는 방식입니다(5-6).",
+            "text": "제가 직접 고른 것은 플레이어 소리가 나지 않던 버그(11-02) 때, 몬스터처럼 플레이어에도 라우터가 이미터를 자동으로 붙이는 방식입니다.",
             "verbatim": true
           }
         ],
@@ -931,7 +931,7 @@
       {
         "key": "game-flow",
         "chapter": "design",
-        "layout": "visual",
+        "layout": "full",
         "tab": "흐름",
         "title": {"text": "2-1. 한 라운드의 흐름 — 쓸어내고, 맞서고, 강해진다", "verbatim": true},
         "lead": null,
@@ -978,11 +978,22 @@
         "chapter": "arch",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "3-1. 구조 그림", "verbatim": true},
+        "title": {"text": "3-1. 구조 그림 — ① 한 라운드 — 군중전", "verbatim": false},
         "lead": null,
         "sectionPath": ["3-1. 구조 그림"],
         "points": [],
-        "visuals": [{"kind": "mermaid", "n": 1, "fp": "flowchart TB"}]
+        "visuals": [{"kind": "mermaid", "n": 1, "fp": "sequenceDiagram"}]
+      },
+      {
+        "key": "arch-boss",
+        "chapter": "arch",
+        "layout": "full",
+        "tab": "구조",
+        "title": {"text": "3-1. 구조 그림 — ② 보스전 · 보상", "verbatim": false},
+        "lead": null,
+        "sectionPath": ["3-1. 구조 그림"],
+        "points": [],
+        "visuals": [{"kind": "mermaid", "n": 2, "fp": "sequenceDiagram"}]
       },
       {
         "key": "arch-classes",
@@ -1000,9 +1011,9 @@
         "chapter": "arch",
         "layout": "visual",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 파트끼리 서로 모른다", "verbatim": true},
+        "title": {"text": "3-3. 파트 사이 연결 방식 — 직접 부르지 않고 이벤트로 주고받는다", "verbatim": true},
         "lead": {"text": "규칙은 파트가 HybridShooter.Core에만 의존하고, 서로 통신할 때는 세 가지 중 하나를 쓰는 것입니다.", "verbatim": true},
-        "sectionPath": ["3-3. 약속 — 파트끼리 서로 모른다"],
+        "sectionPath": ["3-3. 파트 사이 연결 방식 — 직접 부르지 않고 이벤트로 주고받는다"],
         "points": [
           {
             "label": "",
@@ -1068,7 +1079,7 @@
             "verbatim": true
           }
         ],
-        "visuals": [{"kind": "mermaid", "n": 1, "fp": "flowchart LR"}]
+        "visuals": [{"kind": "mermaid", "n": 1, "fp": "flowchart TB"}]
       },
       {
         "key": "drop-point-table",
@@ -1334,6 +1345,36 @@
         ]
       },
       {
+        "key": "tutorial",
+        "chapter": "other",
+        "layout": "visual",
+        "tab": "결과",
+        "title": {"text": "8-1. 튜토리얼 — 기획 세 번, 7과목과 행동 제한", "verbatim": true},
+        "lead": {"text": "튜토리얼도 AI와 함께 구현했습니다.", "verbatim": true},
+        "sectionPath": ["8-1. 튜토리얼 — 기획 세 번, 7과목과 행동 제한"],
+        "points": [
+          {"label": "7과목", "text": "이동·질주·구르기 → 사격·처치 보상 → 무기 교체 → 수류탄 → 보급 → 강화 체험 → 전초기지 게이트", "verbatim": true},
+          {
+            "label": "오퍼레이터 음성 45줄",
+            "text": "대사를 직접 TTS로 만들고, 녹음 한 파일을 대사별로 나눠 사운드 테이블에 연결 (처음 41줄, 11-03에 4줄 추가)",
+            "verbatim": true
+          },
+          {"label": "행동 제한", "text": "단계마다 지시한 행동만 할 수 있게 하고, 끝나거나 건너뛰면 풀어 줍니다", "verbatim": true}
+        ],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/tutorial-gate.gif",
+            "w": 800,
+            "h": 450,
+            "caption": {
+              "text": "튜토리얼 「기동」 과목(1배속) — 피해 차단막에 닿자 오퍼레이터가 \"차단막 바로 앞에서 Ctrl 키로 굴러라\"라고 안내하고, 구르기로 통과하면 「기동 과목 통과」 뒤 다음 과목 안내가 이어집니다. 과목마다 지시한 행동을 해야 다음으로 넘어가게 했습니다(행동 제한).",
+              "verbatim": true
+            }
+          }
+        ]
+      },
+      {
         "key": "ui",
         "chapter": "other",
         "layout": "screens",
@@ -1482,7 +1523,7 @@
         "visuals": [{"kind": "table", "n": 1, "fp": "AI가 만든 것|틀린 곳|찾은 방법|바꾼 규칙|절"}]
       }
     ],
-    "applied": "220fe073df18dd8b"
+    "applied": "a8df918f333008f5"
   },
   "generatedAt": "2026-11-25"
 }

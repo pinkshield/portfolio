@@ -11,7 +11,8 @@
 - 한 줄 정체성: AI와 역할을 나눠, 기획부터 플레이 테스트까지 게임을 끝까지 만드는 유니티 개발자
 - 이메일: pinkshield303@gmail.com
 - GitHub: https://github.com/pinkshield
-- 기타 링크:
+- 기타 링크: 포트폴리오 https://pinkshield.github.io/portfolio/ · 유튜브 재생 목록 https://youtube.com/playlist?list=PLC1OGS-fz_Y8
+  <!-- ✏️ 11-30 4 더함(건우 님 11-30 답 — 재생 목록 주소의 si= 뒤 추적 값은 뺐습니다) -->
 
 ## 자기소개
 
@@ -34,7 +35,8 @@
 - AI 협업 (Claude Code · 작업 흐름 설계)
 - 게임 기획 (레벨 디자인 · 밸런스 · 튜토리얼)
 - Unity
-- C#
+- C# (이벤트 구독·해제 짝 · 값 바꾸는 길을 하나로 · 로그로 원인 찾기)
+  <!-- ✏️ 11-30 1-C 강조점 더함 — 근거: WeGotOne 3-3 · 4-4, 뒤통수 7-3 #1, 슬라임 4-3 -->
 - 디자인 패턴 (상태 패턴 FSM · 인터페이스 · 이벤트 버스)
 - Git 협업 (작업 단위 나누기 · 미리 시험 병합 · 충돌 피하기)
 - 비동기 (async · CancellationToken)

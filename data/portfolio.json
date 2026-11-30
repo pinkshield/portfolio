@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-11-30",
   "profile": {
     "name": "윤 건우",
     "nameEn": "Geonwoo Yoon",
@@ -7,7 +7,10 @@
     "intro": "중학생 때 공책에 게임을 그리던 꿈을, 여러 직종을 돌아 다시 꺼낸 비전공 유니티 개발자입니다. 2026년 6월부터 11월까지 게임 다섯 개(개인 3 · 팀 2)를 끝까지 만들었고, 다섯 게임 모두 시연 영상으로 확인하실 수 있습니다.\n규칙은 플레이해 본 결과로 고칩니다. 1차 빌드에서 맵이 너무 크다는 피드백을 받고 맵 면적을 1/4로 줄였고, 게임 속 7일 만에 7,000달러가 모이는 경제를 보고 Claude에게 시뮬레이션을 맡겨 원인을 찾은 뒤 \"팩을 다 팔면 조금 손해\"인 구조로 바꿨습니다. 건물 위에 올라간 보급 상자를 보고는 \"높은 곳에서 쏘는 이점은 주지 않는다\"는 맵 원칙을 보급 낙하 규칙에도 적용했습니다.\n무엇을 만들지와 어떤 안을 고를지는 제가 정하고, 설계와 구현은 Claude Code와 나눕니다. AI가 안을 내면 제가 고른 뒤에 구현으로 넘기고, AI가 한 클래스에 코드를 쌓는 것을 보고는 \"300줄을 넘으면 맡은 일인지 확인하고 나눌지 묻는다\"는 규칙을 프로젝트 규칙 파일에 넣었습니다. 직접 플레이해 확인하기 전에는 끝났다고 보지 않습니다.",
     "email": "pinkshield303@gmail.com",
     "github": "https://github.com/pinkshield",
-    "links": []
+    "links": [
+      { "label": "포트폴리오", "url": "https://pinkshield.github.io/portfolio/" },
+      { "label": "유튜브 재생 목록", "url": "https://youtube.com/playlist?list=PLC1OGS-fz_Y8" }
+    ]
   },
   "settings": {
     "layout": "project",
@@ -99,6 +102,22 @@
         {
           "text": "오브젝트 풀을 쓰기 때문에 사운드 이미터가 `Awake`가 아닌 `OnEnable`에서 이벤트를 구독하게 했습니다",
           "project": "4-team-even"
+        },
+        {
+          "text": "지형 충돌 이벤트를 잡힘 상태에 들어갈 때 구독하고 나갈 때 해제해, 다른 상태에서는 저항도가 깎이지 않게 했습니다",
+          "project": "2-teamproject-hs"
+        },
+        {
+          "text": "저항도는 `DecreaseResistance()`·`ResetResistance()` 두 메서드로만 바꾸게 해, 줄이는 곳이 늘어도 0 밑으로 내려가지 않게 했습니다",
+          "project": "2-teamproject-hs"
+        },
+        {
+          "text": "회피 각도 식의 주석은 \"0, 30, -30…\"이었지만, 디버그 로그로 찍어 보니 -30을 두 번 보고 -60은 보지 않는 것을 찾았습니다",
+          "project": "1-watch-your-back"
+        },
+        {
+          "text": "Rigidbody 보간이 Transform 이동을 덮어써 카드 묶음이 옛 자리로 튀던 버그를 진단 로그 빌드로 재현했고, Transform과 Rigidbody를 함께 옮기는 수정을 플레이로 확인했습니다",
+          "project": "6-slime-cardshop-vr"
         }
       ]
     },

@@ -289,11 +289,11 @@
         "chapter": "arch",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 클래스끼리 무엇으로 이어지나", "verbatim": true},
+        "title": {"text": "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나", "verbatim": true},
         "lead": null,
-        "sectionPath": ["3. 전체 구조", "3-3. 약속 — 클래스끼리 무엇으로 이어지나"],
+        "sectionPath": ["3. 전체 구조", "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "약속|보내는 쪽|받는 쪽|무엇이 일어나나"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "연결|보내는 쪽|받는 쪽|무엇이 일어나나"}]
       },
       {
         "key": "module",
@@ -661,7 +661,7 @@
       {
         "key": "loop",
         "chapter": "design",
-        "layout": "visual",
+        "layout": "full",
         "tab": "흐름",
         "title": {"text": "2-1. 한 판의 흐름 — 잡고, 모으고, 다리를 짓는다", "verbatim": true},
         "lead": null,
@@ -741,11 +741,11 @@
         "chapter": "arch",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 클래스끼리 무엇으로 이어지나", "verbatim": true},
+        "title": {"text": "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나", "verbatim": true},
         "lead": null,
-        "sectionPath": ["3. 전체 구조", "3-3. 약속 — 클래스끼리 무엇으로 이어지나"],
+        "sectionPath": ["3. 전체 구조", "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "약속|보내는 쪽|받는 쪽|무엇이 일어나나"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "연결|보내는 쪽|받는 쪽|무엇이 일어나나"}]
       },
       {
         "key": "module",
@@ -1095,6 +1095,6 @@
         "visuals": [{"kind": "table", "n": 1, "fp": "AI가 틀린 곳|찾은 방법|막은 방법"}]
       }
     ],
-    "applied": "9f9095fb5cd51e4e"
+    "applied": "c5f3f51677bede57"
   }
 }

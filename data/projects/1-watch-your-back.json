@@ -55,9 +55,9 @@
     {
       "title": "보스 4명이 공통 기능을 함께 쓰는 적 AI",
       "what": "보스 4명이 이동·회전·승패 판정 같은 공통 기능(`EnemyStateManager`)을 함께 쓰고, 대기·순찰·추격 같은 행동은 7가지 상태로 나눠 맡습니다.",
-      "how": "이동·회전·전투 판정처럼 누가 해도 똑같은 기능은 몸(`EnemyStateManager`)에 두고, \"지금 무엇을 하는가\"는 상태 클래스(옷)로 뺐습니다. 보스마다 다른 점은 곁에 붙은 작은 스크립트로만 만들었습니다.",
-      "why": "보스 4명은 기본 공격·이동이 같아서 몸에 한 번만 만들고, 보스마다 다른 패턴만 상태로 더했습니다.",
-      "section": "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI",
+      "how": "이동·회전·전투 판정처럼 누가 해도 똑같은 기능은 공통 매니저(`EnemyStateManager`)에 두고, \"지금 무엇을 하는가\"는 상태 클래스로 뺐습니다. 보스마다 다른 점은 곁에 붙은 작은 스크립트로만 만들었습니다.",
+      "why": "보스 4명은 기본 공격·이동이 같아서 공통 매니저에 한 번만 만들고, 보스마다 다른 패턴만 상태로 더했습니다.",
+      "section": "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI",
       "image": null
     },
     {
@@ -65,7 +65,7 @@
       "what": "적의 행동을 바꾸는 경로를 함수 하나(`ChangeState`)로 통일해, 이미 쓰러진 적이 다른 행동으로 바뀌지 않게 막았습니다.",
       "how": "이미 쓰러진 적은 다른 상태로 바뀌지 않게 막고, 이전 상태의 이동·소리를 먼저 멈춘 뒤 새 상태를 시작합니다.",
       "why": "감시자·쥐처럼 밖에서 상태를 바꾸는 곳이 여럿이라, 입구 한 곳에서 막는 것이 가장 확실했습니다.",
-      "section": "4-3. 쓰러진 적은 옷을 갈아입지 않는다",
+      "section": "4-3. 쓰러진 적은 상태가 바뀌지 않는다",
       "image": null
     },
     {
@@ -165,7 +165,7 @@
   "retro": {
     "achieved": [
       "통쾌한 복수는 전해졌습니다. 뒤통수를 치는 순간을 컷씬(SLAP!)과 타격음으로 보여 주었고, 동기도 연출과 사운드를 장점으로 꼽았습니다.",
-      "몸 하나로 보스 4명을 만들었고, 와치만·랫만 패턴은 상태 하나로 만들었습니다.",
+      "공통 매니저 하나로 보스 4명을 만들었고, 와치만·랫만 패턴은 상태 하나로 만들었습니다.",
       "적 한 명과 동시에 때리면 한쪽만 이기고, 쓰러진 적의 공격은 막는 곳을 세 군데 넣은 뒤 다시 테스트(11-12)에서 일어나지 않았습니다."
     ],
     "regrets": [
@@ -297,20 +297,20 @@
         "chapter": "structure",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 클래스끼리 무엇으로 이어지나", "verbatim": true},
+        "title": {"text": "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나", "verbatim": true},
         "lead": null,
-        "sectionPath": ["3. 전체 구조 — 한 스테이지를 코드에서 다시 그리면", "3-3. 약속 — 클래스끼리 무엇으로 이어지나"],
+        "sectionPath": ["3. 전체 구조 — 한 스테이지를 코드에서 다시 그리면", "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "약속|보내는 쪽|받는 쪽|무엇이 일어나나"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "연결|보내는 쪽|받는 쪽|무엇이 일어나나"}]
       },
       {
         "key": "state-class",
         "chapter": "arch",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI", "verbatim": true},
+        "title": {"text": "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI", "verbatim": true},
         "lead": {"text": "적 AI는 보스 4명이 함께 쓰는 적 본체(`EnemyStateManager`)와 지금 하는 행동(`IEnemyState`)으로 나뉩니다.", "verbatim": false},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI"],
         "points": [],
         "visuals": [{"kind": "mermaid", "n": 1, "fp": "classDiagram"}],
         "edited": true
@@ -320,13 +320,13 @@
         "chapter": "arch",
         "layout": "visual",
         "tab": "구조",
-        "title": {"text": "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI", "verbatim": true},
+        "title": {"text": "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI", "verbatim": true},
         "lead": null,
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI"],
         "points": [
           {
             "label": "구현",
-            "text": "몸(콜라이더, 애니메이터, 이동·회전 함수, Player 참조)은 하나뿐이고, 지금 어떤 행동을 하는지는 지금 입고 있는 옷(상태 클래스)이 결정합니다.",
+            "text": "공통 매니저(`EnemyStateManager` — 콜라이더, 애니메이터, 이동·회전 함수, Player 참조)는 하나뿐이고, 지금 어떤 행동을 하는지는 지금 상태 클래스가 결정합니다.",
             "verbatim": true
           },
           {"label": "이유", "text": "보스 4명은 외형만 다르고 공격·이동은 모두 같습니다.", "verbatim": true}
@@ -349,9 +349,9 @@
         "chapter": "arch",
         "layout": "visual",
         "tab": "흐름",
-        "title": {"text": "4-2. 다음 행동은 지금 입은 옷이 정한다", "verbatim": true},
+        "title": {"text": "4-2. 다음 행동은 지금 상태가 정한다", "verbatim": true},
         "lead": {"text": "전환 조건은 시야 박스와 공격 범위 박스로 판정합니다.", "verbatim": true},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-2. 다음 행동은 지금 입은 옷이 정한다"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-2. 다음 행동은 지금 상태가 정한다"],
         "points": [
           {
             "label": "",
@@ -368,9 +368,9 @@
         "chapter": "arch",
         "layout": "code",
         "tab": "구현",
-        "title": {"text": "4-3. 쓰러진 적은 옷을 갈아입지 않는다", "verbatim": true},
+        "title": {"text": "4-3. 쓰러진 적은 상태가 바뀌지 않는다", "verbatim": true},
         "lead": {"text": "밖에서는 내부 동작을 몰라도 `ChangeState` 하나만 부르면 상태가 바뀌도록 만들었습니다.", "verbatim": true},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-3. 쓰러진 적은 옷을 갈아입지 않는다"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-3. 쓰러진 적은 상태가 바뀌지 않는다"],
         "points": [
           {"label": "", "text": "넉다운 가드 — 이미 쓰러진 적이 다른 상태로 바뀌지 않게 막습니다.", "verbatim": true},
           {
@@ -537,7 +537,7 @@
             "w": 960,
             "h": 538,
             "caption": {"text": "들켰을 때 — 시야(빨간 원)에 들키면 적이 쫓아오고, 공격에 한 번 맞으면 뺨 컷씬과 함께 끝납니다", "verbatim": true},
-            "sectionPath": ["4-2. 다음 행동은 지금 입은 옷이 정한다"]
+            "sectionPath": ["4-2. 다음 행동은 지금 상태가 정한다"]
           }
         ],
         "edited": true
@@ -558,12 +558,12 @@
         "chapter": "ai",
         "layout": "full",
         "tab": "",
-        "title": {"text": "7-2. 일하는 방식 — 기능과 조건은 제가 정하고, 코드는 AI에게 받았다", "verbatim": true},
+        "title": {"text": "7-2. 일하는 방식 — 기능·조건·코드 규칙은 제가 정하고, AI가 짠 코드는 읽고 고쳐 붙였다", "verbatim": true},
         "lead": {
           "text": "저는 만들 기능과 지켜야 할 조건을 글로 정리해 AI에게 주고, 받은 코드를 읽어 본 뒤 게임에 붙이고, 맞지 않는 곳을 고쳐 플레이로 확인했습니다.",
           "verbatim": true
         },
-        "sectionPath": ["7. AI 협업", "7-2. 일하는 방식 — 기능과 조건은 제가 정하고, 코드는 AI에게 받았다"],
+        "sectionPath": ["7. AI 협업", "7-2. 일하는 방식 — 기능·조건·코드 규칙은 제가 정하고, AI가 짠 코드는 읽고 고쳐 붙였다"],
         "points": [],
         "visuals": [{"kind": "table", "n": 1, "fp": "조건|이유|지금 코드"}]
       },
@@ -646,7 +646,7 @@
       {
         "key": "core-loop",
         "chapter": "design",
-        "layout": "visual",
+        "layout": "full",
         "tab": "흐름",
         "title": {"text": "2-1. 한 스테이지의 흐름 — 숨어서 다가가고, 뒤통수를 친다", "verbatim": true},
         "lead": {"text": "경험 목표 — 뒤통수를 치는 통쾌한 복수와, 한 대 맞으면 끝나는 긴장감을 함께 주는 것입니다.", "verbatim": true},
@@ -722,31 +722,59 @@
         "chapter": "structure",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "3-3. 약속 — 클래스끼리 무엇으로 이어지나", "verbatim": true},
+        "title": {"text": "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나", "verbatim": true},
         "lead": null,
-        "sectionPath": ["3. 전체 구조 — 한 스테이지를 코드에서 다시 그리면", "3-3. 약속 — 클래스끼리 무엇으로 이어지나"],
+        "sectionPath": ["3. 전체 구조 — 한 스테이지를 코드에서 다시 그리면", "3-3. 클래스 사이 연결 방식 — 무엇으로 이어지나"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "약속|보내는 쪽|받는 쪽|무엇이 일어나나"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "연결|보내는 쪽|받는 쪽|무엇이 일어나나"}]
       },
       {
         "key": "state-class",
         "chapter": "arch",
         "layout": "full",
         "tab": "구조",
-        "title": {"text": "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI", "verbatim": true},
+        "title": {"text": "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI", "verbatim": true},
         "lead": {"text": "적 AI는 보스 4명이 함께 쓰는 적 본체(`EnemyStateManager`)와 지금 하는 행동(`IEnemyState`)으로 나뉩니다.", "verbatim": false},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 몸은 하나, 옷만 갈아입는다 — 인터페이스를 활용한 적 AI"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI"],
         "points": [],
         "visuals": [{"kind": "mermaid", "n": 1, "fp": "classDiagram"}]
+      },
+      {
+        "key": "state-roles",
+        "chapter": "arch",
+        "layout": "visual",
+        "tab": "구조",
+        "title": {"text": "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI", "verbatim": true},
+        "lead": null,
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-1. 공통 매니저 하나에 상태만 갈아 끼운다 — 인터페이스를 활용한 적 AI"],
+        "points": [
+          {
+            "label": "구현",
+            "text": "공통 매니저(`EnemyStateManager` — 콜라이더, 애니메이터, 이동·회전 함수, Player 참조)는 하나뿐이고, 지금 어떤 행동을 하는지는 지금 상태 클래스가 결정합니다.",
+            "verbatim": true
+          },
+          {"label": "이유", "text": "보스 4명은 외형만 다르고 공격·이동은 모두 같습니다.", "verbatim": true}
+        ],
+        "visuals": [
+          {
+            "kind": "image",
+            "src": "images/boss-styles.gif",
+            "w": 720,
+            "h": 405,
+            "caption": {"text": "보스마다 다른 방식으로 찾아옴 — 감시자가 플레이어를 보면 와치만이 그 구역으로 오고, 쥐를 밟으면 랫만이 쥐가 죽은 자리로 옵니다", "verbatim": true},
+            "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다"]
+          },
+          {"kind": "table", "n": 1, "fp": "보스|추가 스크립트|하는 일"}
+        ]
       },
       {
         "key": "state-flow",
         "chapter": "arch",
         "layout": "visual",
         "tab": "흐름",
-        "title": {"text": "4-2. 다음 행동은 지금 입은 옷이 정한다", "verbatim": true},
+        "title": {"text": "4-2. 다음 행동은 지금 상태가 정한다", "verbatim": true},
         "lead": {"text": "전환 조건은 시야 박스와 공격 범위 박스로 판정합니다.", "verbatim": true},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-2. 다음 행동은 지금 입은 옷이 정한다"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-2. 다음 행동은 지금 상태가 정한다"],
         "points": [
           {
             "label": "",
@@ -762,9 +790,9 @@
         "chapter": "arch",
         "layout": "code",
         "tab": "구현",
-        "title": {"text": "4-3. 쓰러진 적은 옷을 갈아입지 않는다", "verbatim": true},
+        "title": {"text": "4-3. 쓰러진 적은 상태가 바뀌지 않는다", "verbatim": true},
         "lead": {"text": "밖에서는 내부 동작을 몰라도 `ChangeState` 하나만 부르면 상태가 바뀌도록 만들었습니다.", "verbatim": true},
-        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-3. 쓰러진 적은 옷을 갈아입지 않는다"],
+        "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-3. 쓰러진 적은 상태가 바뀌지 않는다"],
         "points": [
           {"label": "", "text": "넉다운 가드 — 이미 쓰러진 적이 다른 상태로 바뀌지 않게 막습니다.", "verbatim": true},
           {
@@ -786,8 +814,22 @@
         "title": {"text": "4-4. 장애물 회피 이동", "verbatim": true},
         "lead": {"text": "순찰·추격·출동 상태는 모두 같은 이동 함수를 씁니다.", "verbatim": true},
         "sectionPath": ["4. 적 AI — 보스마다 다른 방식으로 나를 찾아온다", "4-4. 장애물 회피 이동"],
-        "points": [{"label": "구현", "text": "가려는 방향으로 바로 가지 않고, 부채꼴로 몇 갈래를 살펴서 처음으로 비어 있는 방향으로 움직입니다.", "verbatim": true}],
-        "visuals": [{"kind": "table", "n": 1, "fp": "살피는 순서|1|2|3|4|5"}]
+        "points": [
+          {"label": "구현", "text": "가려는 방향으로 바로 가지 않고, 부채꼴로 몇 갈래를 살펴서 처음으로 비어 있는 방향으로 움직입니다.", "verbatim": true},
+          {"label": "이유", "text": "당시에는 A* 길찾기 대신, 바로 만들 수 있는 방식으로 먼저 설계했습니다.", "verbatim": false},
+          {"label": "문제", "text": "그런데 나중에 디버그 로그로 확인해 보니, 실제로는 같은 쪽을 두 번 보고 한쪽 끝은 보지 않았습니다.", "verbatim": true}
+        ],
+        "visuals": [
+          {"kind": "table", "n": 1, "fp": "살피는 순서|1|2|3|4|5"},
+          {
+            "kind": "image",
+            "src": "images/ai-review-debug-log.png",
+            "w": 1600,
+            "h": 720,
+            "caption": {"text": "디버그 로그로 확인한 #1 회피 각도와 #2 대기 시간 — Unity Editor.log 발췌", "verbatim": true},
+            "sectionPath": ["7-3. AI 코드 리뷰 — AI의 지적은 로그와 코드로 확인했다"]
+          }
+        ]
       },
       {
         "key": "box-rotate",
@@ -840,12 +882,12 @@
           "① 뒤통수를 쳐서 적이 넉다운 연출을 하는 중인데, 플레이어도 넉다운되어 게임 오버가 되었습니다"
         ],
         "points": [
+          {"label": "문제", "text": "뒤통수를 쳐서 적이 넉다운 연출을 하는 중인데, 플레이어도 넉다운되어 게임 오버가 되었습니다", "verbatim": true},
           {"label": "원인", "text": "넉다운 컷씬이 재생되는 동안 적 오브젝트가 아직 켜져 있어, 적의 공격 타격 박스가 계속 판정을 냈습니다.", "verbatim": true},
-          {"label": "해결", "text": "\"쓰러진 적은 공격 판정도, 상태 전환도 하지 않는다.\"", "verbatim": true},
           {
-            "label": "결과",
-            "text": "수정 뒤 다시 테스트해 보니(2026-11-12), 적을 쓰러뜨리고 가만히 있어도 적이 플레이어를 때리지 않아 더는 일어나지 않습니다.",
-            "verbatim": true
+            "label": "해결",
+            "text": "공격 타격 박스와 `OnBackHit` 앞에 `IsKnockDown` 확인을 추가하고(7/6), `ChangeState` 입구에도 같은 가드를 넣었습니다(7/22)",
+            "verbatim": false
           }
         ],
         "visuals": [
@@ -902,7 +944,11 @@
             "text": "씬이 시작될 때 `GameSceneInitializer`가 `SoundManager.ResetCombatMusicState()`로 카운트를 0으로 되돌리게 했습니다",
             "verbatim": true
           },
-          {"label": "다음 확인", "text": "아직 해결되지 않았습니다.", "verbatim": true}
+          {
+            "label": "결과",
+            "text": "카운트는 0으로 돌아가지만, 평상시 곡(`normalBgmClip`)이 비어 있어 다시 하기 뒤에도 추격 곡이 계속 나옵니다. 아직 해결되지 않았습니다.",
+            "verbatim": false
+          }
         ],
         "visuals": [
           {
@@ -911,7 +957,7 @@
             "w": 960,
             "h": 538,
             "caption": {"text": "들켰을 때 — 시야(빨간 원)에 들키면 적이 쫓아오고, 공격에 한 번 맞으면 뺨 컷씬과 함께 끝납니다", "verbatim": true},
-            "sectionPath": ["4-2. 다음 행동은 지금 입은 옷이 정한다"]
+            "sectionPath": ["4-2. 다음 행동은 지금 상태가 정한다"]
           }
         ]
       },
@@ -931,12 +977,12 @@
         "chapter": "ai",
         "layout": "full",
         "tab": "",
-        "title": {"text": "7-2. 일하는 방식 — 기능과 조건은 제가 정하고, 코드는 AI에게 받았다", "verbatim": true},
+        "title": {"text": "7-2. 일하는 방식 — 기능·조건·코드 규칙은 제가 정하고, AI가 짠 코드는 읽고 고쳐 붙였다", "verbatim": true},
         "lead": {
           "text": "저는 만들 기능과 지켜야 할 조건을 글로 정리해 AI에게 주고, 받은 코드를 읽어 본 뒤 게임에 붙이고, 맞지 않는 곳을 고쳐 플레이로 확인했습니다.",
           "verbatim": true
         },
-        "sectionPath": ["7. AI 협업", "7-2. 일하는 방식 — 기능과 조건은 제가 정하고, 코드는 AI에게 받았다"],
+        "sectionPath": ["7. AI 협업", "7-2. 일하는 방식 — 기능·조건·코드 규칙은 제가 정하고, AI가 짠 코드는 읽고 고쳐 붙였다"],
         "points": [],
         "visuals": [{"kind": "table", "n": 1, "fp": "조건|이유|지금 코드"}]
       },
@@ -993,6 +1039,6 @@
         ]
       }
     ],
-    "applied": "7f61b0a0a9caab69"
+    "applied": "15d5797f68ea9f25"
   }
 }

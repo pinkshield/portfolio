@@ -109,6 +109,9 @@
   .top-links a:hover { color: var(--ink); border-color: var(--line2); }
   .to-contact { font-size: 13px; font-weight: 700; color: var(--ink); padding: 7px 12px; border: 1px solid var(--accent); border-radius: var(--pill); background: transparent; cursor: pointer; white-space: nowrap; }
   .to-contact:hover, .to-contact.on { background: var(--accent); color: #fff; }
+  /* 11-30 클라이언트 직군용 요약 PDF 내려받기 — 위 메뉴에서는 강조색으로 채운 버튼(작은 화면은 짧은 이름, 휴대폰은 표지 · 끝 장 버튼) */
+  .top-links a.pdf { color: #fff; background: var(--accent); border-color: var(--accent); white-space: nowrap; }
+  .top-links a.pdf:hover { color: #fff; border-color: var(--accent); filter: brightness(1.1); }
   .btn-ghost { background: transparent; border: 1px solid transparent; color: var(--muted); }
   .btn-ghost:hover { color: var(--ink); border-color: var(--line); }
   /* 연락처 장 */
@@ -383,6 +386,7 @@ function CoverSlide({ profile, coverImg, stats, reel, goProject }) {
           <div className="mt-7 flex flex-wrap gap-3">
             <button type="button" className="btn btn-fill" onClick={() => goProject('#projects')}>프로젝트 보기 →</button>
             {reel && <a className="btn btn-line" href={reel.links.video} target="_blank" rel="noopener">▶ 대표작 시연 영상 ↗</a>}
+            <a className="btn btn-line" href={SUMMARY_PDF.href} download={SUMMARY_PDF.name} title={SUMMARY_PDF.title}>⬇ 클라이언트 직군용 요약 PDF</a>
             <button type="button" className="btn btn-ghost" onClick={() => goProject('#contact')}>✉ {T('page.nav-contact')} →</button>
           </div>
         </div>
@@ -707,6 +711,9 @@ function teamLabel(p) {
   return '';
 }
 // 직접 만든 원본 발표 자료가 있으면 「슬라이드」는 그 파일을 엶 (강사님 피드백 11-21: "슬라이드는 니꺼 원본 써")
+// 11-30 클라이언트 직군용 3쪽 요약 PDF(print/ — print/client_portfolio_3p.html로 만듦). ../ 경로는 배포 때 ./로 바뀝니다(.github/workflows/pages.yml)
+const SUMMARY_PDF = { href: '../print/윤건우_유니티클라이언트_포트폴리오.pdf', name: '윤건우_유니티클라이언트_포트폴리오.pdf', title: 'A4 가로 3쪽 PDF 내려받기' };
+
 const ORIGINAL_DECK = {
   '5-wow-hardcore-analysis': 'Present File/WoW_클래식_하드코어_전투시스템_분석_문서순서.pptx.pdf', // 11-25 문서 순서판(37장)
 };
@@ -938,6 +945,7 @@ function ContactSlide({ profile, projects, goProject, endImg }) {
           {profile.headline && <p className="mt-4 text-base xl:text-lg font-bold leading-snug" style={{ color: 'var(--ink)' }}>{profile.headline}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
             {mail && <a className="btn btn-fill" href={mail}>✉ 메일 보내기</a>}
+            <a className="btn btn-line" href={SUMMARY_PDF.href} download={SUMMARY_PDF.name} title={SUMMARY_PDF.title}>⬇ 클라이언트 직군용 요약 PDF</a>
             {profile.github && <a className="btn btn-line" href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>}
             {(profile.links || []).filter((x) => x && x.url).map((x) => <a key={x.url} className="btn btn-line" href={x.url} target="_blank" rel="noopener">{x.label} ↗</a>)}
           </div>
@@ -1194,6 +1202,7 @@ function App() {
             ))}
           </nav>
           <div className="top-links">
+            <a className="pdf" href={SUMMARY_PDF.href} download={SUMMARY_PDF.name} title={SUMMARY_PDF.title}>⬇ <span className="lbl-full">클라이언트 직군용 요약 PDF</span><span className="lbl-short">요약 PDF</span></a>
             {state.pf.profile.github && <a className="gh" href={state.pf.profile.github} target="_blank" rel="noopener">GitHub ↗</a>}
             <button type="button" className={`to-contact ${cur.group === 'contact' ? 'on' : ''}`} onClick={() => go(firstOf('contact'))}>✉ {T('page.nav-contact')}</button>
           </div>

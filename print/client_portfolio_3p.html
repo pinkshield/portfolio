@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>윤건우 — Unity Client Programmer 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/d2coding@1.3.2/d2coding-subset.css">
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  /* 웹 포트폴리오(theme/theme.css · custom/index.html)에서 그대로 가져온 값 */
+  --ac: #EC1C23;        /* --t-accent  강조 빨강 */
+  --ink: #111111;       /* --t-bg      종이 위 제목 글자 · 배너 바탕 */
+  --navy: #181A26;      /* --t-surface 카드 → 코드 블록 바탕 */
+  --navy-line: #262B44; /* --t-line    코드 · 배너 테두리 */
+  --sub: #3E4566;       /* --t-line-2  보조 글자(종이 위) */
+  --code-ink: #EBEBEB;  /* --t-body    코드 글자 */
+  --code-cm: #A6A8B4;   /* --t-muted   코드 주석 · 배너 보조 글자 */
+  /* 종이 인쇄용으로 위 값에서 만든 값 */
+  --ac-soft: #FDE8E9;   /* 강조 빨강 10% */
+  --code-k: #FF7A7F;    /* 강조 빨강을 밝게 — 남색 위 키워드 */
+  --mute: #6B6F80; --line: #E1E3EA; --bg2: #F4F5F8;
+  --code-bg: var(--navy);
+}
+html, body { background: #fff; }
+body { font-family: Pretendard, "Malgun Gothic", sans-serif; color: var(--ink); font-size: 8.4pt; line-height: 1.45;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+.page { width: 297mm; height: 210mm; padding: 9mm 10mm 8mm; overflow: hidden; break-after: page; page-break-after: always;
+  display: flex; flex-direction: column; gap: 3.2mm; position: relative; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.foot { position: absolute; left: 10mm; right: 10mm; bottom: 3.2mm; display: flex; justify-content: space-between;
+  font-size: 6.4pt; color: var(--mute); }
+h2 { font-size: 9.6pt; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 8.6pt; font-weight: 700; }
+.kicker { font-size: 6.6pt; font-weight: 700; color: var(--ac); letter-spacing: .08em; text-transform: uppercase; }
+.box { border: 0.3mm solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; background: #fff; }
+.soft { background: var(--bg2); border-color: transparent; }
+.tag { display: inline-block; font-size: 6.4pt; font-weight: 700; padding: .25mm 1.4mm; border-radius: 1mm;
+  background: var(--ac-soft); color: var(--ac); margin-right: 1mm; white-space: nowrap; }
+.tag.g { background: var(--bg2); color: var(--sub); }
+.num { font-weight: 800; color: var(--ac); }
+.mute { color: var(--mute); }
+.nw { white-space: nowrap; }
+code, .mono { font-family: 'Lucida Console', D2Coding, monospace; font-size: .94em; font-variant-ligatures: none; }
+p code, li code, td code { background: var(--bg2); padding: 0 .6mm; border-radius: .6mm; }
+ul.dot { list-style: none; }
+ul.dot li { position: relative; padding-left: 3mm; margin: .7mm 0; }
+ul.dot li::before { content: ""; position: absolute; left: .6mm; top: 1.7mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--ac); }
+pre.code { background: var(--code-bg); color: var(--code-ink); font-family: 'Lucida Console', D2Coding, monospace; font-variant-ligatures: none; font-size: 7pt; border: 0.3mm solid var(--navy-line);
+  line-height: 1.32; padding: 2.2mm 2.6mm; border-radius: 1.6mm; white-space: pre; overflow: hidden; }
+pre.code .c { color: var(--code-cm); }
+pre.code .k { color: var(--code-k); }
+.code-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm; gap: 2mm; }
+.code-h b { font-size: 7.8pt; }
+.code-h span { font-size: 6.4pt; color: var(--mute); white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 1.1mm 1.6mm; border-bottom: 0.25mm solid var(--line); }
+th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg2); }
+
+/* ---------- 1쪽 ---------- */
+.hero { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 2.6mm; border-bottom: 0.6mm solid var(--ink); }
+.hero h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.hero .role { font-size: 11pt; font-weight: 700; color: var(--ac); margin-top: 1mm; }
+.hero .links { text-align: right; font-size: 7.4pt; line-height: 1.6; color: var(--sub); }
+.hero .links b { color: var(--ink); display: inline-block; width: 15mm; text-align: left; font-weight: 700; }
+.p1-mid { display: grid; grid-template-columns: 1.32fr 1fr; gap: 3.2mm; }
+.ev { display: grid; grid-template-columns: 19mm 1fr; gap: .9mm 2mm; align-items: start; }
+.ev dt { font-size: 7pt; font-weight: 800; color: var(--ac); padding-top: .2mm; }
+.ev dd { font-size: 7.6pt; }
+.ev dd + dt { border-top: 0.25mm dashed var(--line); padding-top: 1.1mm; }
+.ev dt + dd { }
+.ev dd .tag { font-size: 5.8pt; }
+.rule { display: flex; gap: 2.4mm; align-items: center; }
+.rule .big { font-size: 15pt; font-weight: 800; color: var(--ac); line-height: 1; white-space: nowrap; }
+.logt td { font-size: 7.2pt; }
+.logt td:first-child { font-weight: 700; white-space: nowrap; }
+.ai-line { margin-top: 2mm; border-left: 1mm solid var(--ac); padding: 1.2mm 2.4mm; background: var(--ac-soft); font-size: 7.8pt; font-weight: 600; }
+.idx td { font-size: 7.4pt; vertical-align: middle; }
+.idx img { width: 24mm; height: 13.5mm; object-fit: cover; border-radius: 1mm; display: block; }
+.idx .t { font-weight: 800; font-size: 8.4pt; }
+
+/* ---------- 2쪽 ---------- */
+.banner { display: grid; grid-template-columns: 1fr 46mm; gap: 4mm; align-items: stretch; background: var(--ink); color: #fff;
+  border-radius: 2.4mm; padding: 3.4mm 4mm; border: 0.3mm solid var(--navy-line); border-left: 1.2mm solid var(--ac); }
+.banner h1 { font-size: 16pt; font-weight: 800; letter-spacing: -0.02em; }
+.banner .meta { font-size: 7.2pt; color: var(--code-cm); margin-top: .8mm; }
+.banner .desc { font-size: 7.8pt; margin-top: 1.4mm; color: var(--code-ink); }
+.banner .tag { background: rgba(255,255,255,.12); color: #fff; }
+.banner .badges { margin-top: 1.8mm; }
+.banner img { width: 100%; height: 100%; max-height: 27mm; object-fit: cover; border-radius: 1.6mm; }
+.two { display: grid; grid-template-columns: 1.02fr 1fr; gap: 3.4mm; flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 2.6mm; min-height: 0; }
+/* 구조 그림 */
+.arch { display: grid; grid-template-columns: 1fr 34mm; gap: 2mm; }
+.node { border: 0.35mm solid var(--line); border-radius: 1.6mm; padding: 1.3mm 2mm; background: #fff; font-size: 7.2pt; }
+.node b { display: block; font-size: 7.6pt; }
+.node.core { border-color: var(--ac); background: var(--ac-soft); }
+.node.iface { border-style: dashed; border-color: var(--ac); }
+.down { text-align: center; font-size: 6.4pt; color: var(--ac); font-weight: 700; line-height: 1.2; padding: .4mm 0; }
+.states { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: .4mm; }
+.states span { font-size: 6.6pt; padding: .3mm 1.3mm; border-radius: 1mm; background: #fff; border: 0.25mm solid var(--line); }
+.side { display: flex; flex-direction: column; gap: 1.6mm; justify-content: center; }
+.side .node { font-size: 6.6pt; }
+.side .node b { font-size: 7pt; }
+.case { border: 0.3mm solid var(--line); border-radius: 2mm; padding: 2.2mm 2.8mm; }
+.case h3 { display: flex; gap: 1.6mm; align-items: baseline; margin-bottom: 1mm; }
+.case h3 .no { color: var(--ac); font-size: 7pt; font-weight: 800; white-space: nowrap; }
+.case dl { display: grid; grid-template-columns: 10mm 1fr; gap: .5mm 1.6mm; font-size: 7.3pt; }
+.case dt { font-weight: 700; color: var(--sub); }
+.result { display: flex; gap: 2mm; align-items: center; margin-top: 1.2mm; padding: 1.2mm 2mm; background: var(--bg2); border-radius: 1.2mm; font-size: 7.2pt; }
+.result .arrow { font-weight: 800; color: var(--ac); }
+.angles td, .angles th { text-align: center; padding: .7mm 1mm; font-size: 7pt; }
+.angles th:first-child, .angles td:first-child { text-align: left; }
+.angles .x { color: var(--ac); font-weight: 800; }
+.todo { margin-top: 1.2mm; border: 0.3mm dashed var(--mute); border-radius: 1.2mm; padding: 1.1mm 2mm; font-size: 7pt; color: var(--sub); }
+.role { font-size: 6.6pt; color: var(--mute); margin-top: .8mm; }
+
+/* ---------- 3쪽 ---------- */
+.sec-h { display: flex; align-items: baseline; gap: 2.4mm; padding-bottom: 1.2mm; border-bottom: 0.4mm solid var(--ink); }
+.sec-h h2 { font-size: 11.4pt; }
+.sec-h .meta { font-size: 7pt; color: var(--sub); }
+.sec-h .meta a { color: var(--ac); }
+.slime { display: grid; grid-template-columns: 1fr 1.08fr; gap: 3.4mm; }
+.flow { display: flex; align-items: center; gap: 1.4mm; font-size: 6.8pt; }
+.flow .node { padding: 1mm 1.6mm; flex: 1 1 0; min-width: 0; }
+.flow .node.core { flex: 0 0 34mm; }
+.flow .node.iface { flex: 0 0 33mm; }
+.flow .ar { color: var(--ac); font-weight: 800; white-space: nowrap; font-size: 6.4pt; text-align: center; line-height: 1.15; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; }
+.stat { background: var(--bg2); border-radius: 1.4mm; padding: 1.3mm 1.8mm; }
+.stat b { display: block; font-size: 10.4pt; font-weight: 800; color: var(--ac); line-height: 1.15; white-space: nowrap; }
+.stat span { font-size: 6.4pt; color: var(--sub); }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
+.ba figure { position: relative; }
+.ba img { width: 100%; height: 19mm; object-fit: cover; border-radius: 1.2mm; display: block; }
+.ba figcaption { position: absolute; left: 1mm; top: 1mm; font-size: 6pt; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); padding: .2mm 1.2mm; border-radius: .8mm; }
+.team { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3.4mm; flex: 1; min-height: 0; }
+.notes .item { padding: 1.6mm 0; border-bottom: 0.25mm solid var(--line); }
+.notes .item:first-child { padding-top: 0; }
+.notes .item:last-child { border-bottom: 0; }
+.notes h3 { margin-bottom: .6mm; }
+.notes p, .notes li { font-size: 7.3pt; }
+/* 1·2쪽: 본문 8.5~9pt · 코드 7.5pt (3쪽은 그대로) */
+#p1, #p2 { font-size: 8.8pt; gap: 3.6mm; }
+#p1 .ev dd { font-size: 8.5pt; } #p1 .ev dt { font-size: 7.8pt; } #p1 .ev { grid-template-columns: 20mm 1fr; gap: 1.2mm 2mm; }
+#p1 .rule > div:last-child { font-size: 8.5pt !important; }
+#p1 .logt td { font-size: 8.3pt; } #p1 th { font-size: 7.6pt; }
+#p1 .ai-line { font-size: 8.6pt; }
+#p1 .idx td { font-size: 8.5pt; padding-top: .8mm; padding-bottom: .8mm; } #p1 .idx img { height: 11mm; width: 22mm; } #p1 { gap: 3mm; } #p1 .idx .t { font-size: 9.2pt; } #p1 .idx .mute { font-size: 7.8pt; }
+#p1 .hero .links { font-size: 8.2pt; } #p1 .hero .links b { width: 19mm; }
+#p2 .banner .meta { font-size: 7.8pt; } #p2 .banner .desc { font-size: 8.6pt; }
+#p2 .node { font-size: 8pt; } #p2 .node b { font-size: 8.4pt; } #p2 .side .node { font-size: 7.6pt; } #p2 .side .node b { font-size: 8pt; }
+#p2 .arch { grid-template-columns: 1fr 40mm; } #p2 .states span { font-size: 7.6pt; } #p2 .down { font-size: 7.2pt; }
+#p2 .col p { font-size: 8.5pt !important; }
+#p2 pre.code { font-size: 7.5pt !important; }
+#p2 .case dl { font-size: 8.5pt; grid-template-columns: 11mm 1fr; } #p2 .case h3 { font-size: 9.2pt; }
+#p2 .result { font-size: 8.3pt; } #p2 .role { font-size: 7.4pt; } #p2 .angles td, #p2 .angles th { font-size: 8pt; } #p2 .todo { font-size: 8pt; }
+#p2 .code-h b { font-size: 8.6pt; } #p2 .code-h span { font-size: 7pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= 1쪽 ======================= -->
+<section class="page" id="p1">
+  <header class="hero">
+    <div>
+      <div class="kicker">Portfolio · 2026</div>
+      <h1>윤건우</h1>
+      <div class="role">Unity Client Programmer</div>
+    </div>
+    <div class="links">
+      <div><b>GitHub</b><a href="https://github.com/pinkshield">github.com/pinkshield</a></div>
+      <div><b>웹 포트폴리오</b><a href="https://pinkshield.github.io/portfolio/">pinkshield.github.io/portfolio/</a></div>
+      <div><b>시연 영상</b><a href="https://www.youtube.com/watch?v=kPjbouM2AXg&amp;list=PLC1OGS-fz_Y8">youtube.com/watch?v=kPjbouM2AXg&amp;list=PLC1OGS-fz_Y8</a></div>
+      <div><b>메일</b><a href="mailto:pinkshield303@gmail.com">pinkshield303@gmail.com</a></div>
+    </div>
+  </header>
+
+  <div class="p1-mid">
+    <div class="box">
+      <div class="kicker">C# · Unity 핵심 역량</div>
+      <h2 style="margin:.4mm 0 1.8mm">코드에서 확인할 수 있는 근거</h2>
+      <dl class="ev">
+        <dt>생명주기<br>· 이벤트</dt>
+        <dd>지형 충돌 이벤트를 잡힘 상태에 들어갈 때 구독하고 나갈 때 해제해, 다른 상태에서는 저항도가 깎이지 않게 했습니다. <span class="tag g">WeGotOne</span><br>
+            오브젝트 풀을 쓰기 때문에 사운드 이미터가 <code>Awake</code>가 아닌 <code>OnEnable</code>에서 이벤트를 구독하게 했습니다. <span class="tag g">HIVE PURGE</span></dd>
+        <dt>물리<br>디버깅</dt>
+        <dd>Rigidbody 보간이 Transform 이동을 덮어써 카드 묶음이 옛 자리로 튀던 버그를 진단 로그 빌드로 재현했고, Transform과 Rigidbody를 함께 옮기는 수정을 플레이로 확인했습니다. <span class="tag g">슬라임 카드샵 VR</span></dd>
+        <dt>캡슐화</dt>
+        <dd>저항도는 <code>DecreaseResistance()</code>·<code>ResetResistance()</code> 두 메서드로만 바꾸게 해, 줄이는 곳이 늘어도 0 밑으로 내려가지 않게 했습니다. <span class="tag g">WeGotOne</span></dd>
+        <dt>구조</dt>
+        <dd><code>IEnemyState</code> 인터페이스와 상태 클래스 7종으로 보스 4명이 공통 매니저 하나를 함께 씁니다. <span class="tag g">뒤통수를 조심해</span><br>
+            EventBus의 <code>MonsterSpawnedEvent</code>를 구독해, 다른 팀원 코드의 동작을 고치지 않고 몬스터에 사운드 이미터를 붙였습니다. <span class="tag g">HIVE PURGE</span></dd>
+        <dt>검증</dt>
+        <dd>회피 각도 식의 주석은 "0, 30, -30…"이었지만, 디버그 로그로 찍어 보니 -30을 두 번 보고 -60은 보지 않는 것을 찾았습니다. <span class="tag g">뒤통수를 조심해</span><br>
+            EditMode 테스트 416개 통과를 확인한 뒤 다음 작업으로 넘어갔습니다. <span class="tag g">슬라임 카드샵 VR</span></dd>
+      </dl>
+    </div>
+
+    <div class="box soft">
+      <div class="kicker">문제 해결 · 엔지니어링 원칙</div>
+      <h2 style="margin:.4mm 0 1.8mm">규칙을 세우고, 로그와 숫자로 닫습니다</h2>
+      <div class="rule">
+        <div class="big">300줄</div>
+        <div style="font-size:7.5pt">카드 공개 연출(<code>CardRevealer</code>)이 최대 <span class="num">1,044줄</span>까지 커진 것을 보고 규칙을 세웠습니다. 300줄을 넘으면 맡은 일인지 확인하고, 400줄을 넘으면 나눌지 묻습니다. 지금은 <span class="num">398줄 + 부품 5개</span>입니다. <span class="tag g">슬라임 카드샵 VR</span></div>
+      </div>
+      <table class="logt" style="margin-top:2mm">
+        <tr><th>문제</th><th>찾은 방법</th><th>결과</th></tr>
+        <tr><td>쓰러진 적의 공격</td><td>재현 시험(고치기 전 · 후 커밋)</td><td>0.36초에 넉다운 → 넉다운되지 않습니다</td></tr>
+        <tr><td>카드 묶음 위치</td><td>진단 로그 빌드로 재현</td><td>3번 중 1번 튐 → 연속 개봉에서도 눈앞</td></tr>
+        <tr><td>못 줍는 보급</td><td>다섯 단계 검사 · 탈락 사유 집계</td><td>10개 중 2~3개 → 0개</td></tr>
+        <tr><td>적이 벽에 끼임</td><td>디버그 로그 · 재현 시험</td><td>-60°가 한 번도 찍히지 않은 원인을 찾았습니다</td></tr>
+      </table>
+      <div class="ai-line">구현은 AI와 나누되, 기능·조건·구조 규칙은 제가 정하고, AI 결과는 로그·코드·플레이로 직접 확인했습니다.</div>
+    </div>
+  </div>
+
+  <div class="box" style="padding:2mm 3mm">
+    <div class="kicker" style="margin-bottom:1mm">핵심 프로젝트 4선</div>
+    <table class="idx">
+      <tr><th style="width:27mm"></th><th style="width:40mm">프로젝트</th><th>클라이언트 근거</th><th style="width:62mm">숫자</th></tr>
+      <tr><td><img src="../src/1-watch-your-back/images/플레이사진.png" alt=""></td>
+        <td><div class="t">뒤통수를 조심해</div><span class="mute">1인 · 2D 잠입 액션 · 2쪽</span></td>
+        <td>공통 매니저(<code>EnemyStateManager</code>) + 상태 클래스 7종, BoxCast 장애물 회피, 4방향 시야·공격 박스</td>
+        <td>AI 리뷰 9건 중 <span class="num">2건 로그 · 3건 코드</span>로 확인</td></tr>
+      <tr><td><img src="../src/6-slime-cardshop-vr/images/pack-mallang.png" alt=""></td>
+        <td><div class="t">슬라임 카드샵 VR</div><span class="mute">1인 · Meta Quest · 3쪽</span></td>
+        <td>단계 알림(<code>PhaseChanged</code>) 구조, Rigidbody 보간 버그, ScriptableObject 값 분리</td>
+        <td><span class="num">8일</span> · 테스트 <span class="num">416개</span> · 상자 수익 <span class="num">$235 → $83</span></td></tr>
+      <tr><td><img src="../src/4-team-even/images/gameplay-crowd.png" alt=""></td>
+        <td><div class="t">HIVE PURGE</div><span class="mute">4인 팀 · 3D 슈터 · 3쪽</span></td>
+        <td>보급 다섯 단계 낙하 검사(NavMesh 경로), EventBus로 몬스터 사운드 자동 부착</td>
+        <td>못 줍는 보급 <span class="num">10개 중 2~3개 → 0개</span></td></tr>
+      <tr><td><img src="../src/2-teamproject-hs/images/fish-struggle.gif" alt=""></td>
+        <td><div class="t">WeGotOne · Escape for Freedom</div><span class="mute">4인 팀 · 1인 과제 · 3쪽</span></td>
+        <td>물고기 상태 6종 · 저항도 메서드 / 갈 수 없는 공을 거르는 고양이 도달 판정 · 낙하 횟수 버그</td>
+        <td>물고기 버그 <span class="num">21건 중 16건 → 11건 중 1건</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>1 / 3</span></div>
+</section>
+
+<!-- ======================= 2쪽 ======================= -->
+<section class="page" id="p2">
+  <div class="banner">
+    <div>
+      <div class="kicker" style="color:var(--ac)">대표 프로젝트 1 · 상태 머신 설계와 디버깅</div>
+      <h1>뒤통수를 조심해 <span style="font-size:10pt;font-weight:600;color:var(--code-cm)">Watch Your Back</span></h1>
+      <div class="meta">1인 개발(픽셀아트: 아내) · 2026-06-15 ~ 07-07 (기획 1주 · 개발 2주) · Unity 6000.3.15f1 · C#<br>GitHub <a href="https://github.com/KooHoo-Dev/3rd-2D-Project-pinkshield">KooHoo-Dev/3rd-2D-Project-pinkshield</a>
+        · 상세 문서 <a href="https://pinkshield.github.io/portfolio/doc.html?p=1-watch-your-back">pinkshield.github.io/portfolio/doc.html?p=1-watch-your-back</a></div>
+      <div class="desc">적의 뒤통수를 치면 이기고, 한 대라도 맞으면 지는 2D 탑다운 잠입 액션 게임입니다. "한 대 맞으면 끝"인 만큼 누가 먼저 때렸는지와 적의 움직임이 정확해야 했습니다.</div>
+      <div class="badges"><span class="tag">공통 매니저 1개 · 상태 클래스 7종</span><span class="tag">보스 4명이 같은 코드 공유</span><span class="tag">AI 리뷰 9건 로그 · 코드로 확인</span></div>
+    </div>
+    <img src="../src/1-watch-your-back/images/cutscene-slap-back.png" alt="">
+  </div>
+
+  <div class="two">
+    <div class="col">
+      <div class="box">
+        <div class="kicker">구조</div>
+        <h2 style="margin:.3mm 0 1.6mm">공통 매니저 하나에 상태만 바꿔 끼웁니다</h2>
+        <div class="arch">
+          <div>
+            <div class="node core"><b>공통 매니저 (EnemyStateManager)</b>이동 · 회전 · 시야 판정 · 승패 판정 · <code>ChangeState</code></div>
+            <div class="down">▼ 지금 상태의 Enter → Execute(코루틴) → Exit 호출</div>
+            <div class="node iface"><b>상태 인터페이스 (IEnemyState)</b>
+              <div class="states"><span>대기</span><span>순찰</span><span>추격</span><span>공격</span><span>보스 패턴</span><span>넉다운</span><span>가짜 넉다운</span></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="node"><b>감시자 (Watcher)</b>플레이어를 보면 0.5초 뒤 보스의 <code>ChangeState</code> 호출</div>
+            <div class="node"><b>쥐 (RatController)</b>죽으면 랫만의 <code>ChangeState</code> 호출</div>
+            <div class="node"><b>소리 (SoundManager)</b>추격 상태가 Enter · Exit에서 쫓는 적 수를 올리고 내림</div>
+          </div>
+        </div>
+        <p style="font-size:7.2pt;margin-top:1.6mm">밖에서는 내부 동작을 몰라도 <code>ChangeState</code> 하나만 부르면 상태가 바뀝니다. 부르는 곳이 여럿이라, 입구 한 곳에서 쓰러진 적의 전환을 막습니다.</p>
+      </div>
+
+      <div>
+        <div class="code-h"><b>코드 ① 상태 인터페이스와 전환 입구</b><span>IEnemyState.cs 8~18행 · EnemyStateManager.cs 120~131행 발췌</span></div>
+<pre class="code"><span class="c">// IEnemyState.cs (8~18행 발췌)</span>
+<span class="k">public interface</span> IEnemyState
+{
+    <span class="k">void</span> Enter(EnemyStateManager stateManager);          <span class="c">// 진입할 때 한 번</span>
+    IEnumerator Execute(EnemyStateManager stateManager); <span class="c">// 행동 루프 — 코루틴</span>
+    <span class="k">void</span> Exit(EnemyStateManager stateManager);           <span class="c">// 나갈 때 한 번</span>
+}
+<span class="c">// EnemyStateManager.ChangeState (120~131행 발췌)</span>
+<span class="k">public void</span> ChangeState(IEnemyState newState)
+{
+    <span class="k">if</span> (IsKnockDown == <span class="k">true</span>) <span class="k">return</span>;                           <span class="c">// 쓰러진 적은 전환 금지</span>
+    <span class="k">if</span> (currentState != <span class="k">null</span>) currentState.Exit(<span class="k">this</span>);         <span class="c">// 이전 상태 정리</span>
+    <span class="k">if</span> (stateCoroutine != <span class="k">null</span>) StopCoroutine(stateCoroutine); <span class="c">// 이전 루프 중단</span>
+    currentState = newState;
+    currentState.Enter(<span class="k">this</span>);
+    stateCoroutine = StartCoroutine(currentState.Execute(<span class="k">this</span>));
+}</pre>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="case">
+        <h3><span class="no">사례 1</span>적을 쓰러뜨렸는데 플레이어도 쓰러지던 버그</h3>
+        <dl>
+          <dt>원인</dt><dd>① 넉다운 컷씬 동안 적이 켜져 있어 공격 박스가 계속 판정을 냈습니다. ② 감시자는 플레이어를 보고 0.5초 뒤 와치만을 출동 상태로 바꾸는데, 그 사이 와치만이 쓰러지면 출동 상태가 넉다운 상태를 덮어썼습니다.</dd>
+          <dt>해결</dt><dd>"쓰러진 적은 공격 판정도, 상태 전환도 하지 않는다." 공격 박스 · <code>OnBackHit</code> · <code>ChangeState</code> 입구 세 곳에 넉다운 가드를 넣었습니다.</dd>
+        </dl>
+        <div class="result">재현 시험 <b>고치기 전 커밋: 0.36초에 플레이어 넉다운</b><span class="arrow">→</span><b><code>5e6e3d2</code>부터 넉다운되지 않습니다</b></div>
+        <div class="role">발견 · 조건 좁히기: 저(플레이 테스트) · 수정 코드: AI의 도움 · 확인: 저(11-12 재시험)</div>
+      </div>
+
+      <div class="case">
+        <h3><span class="no">사례 2</span>진짜 다커만을 쓰러뜨리면 컷씬 없이 엔딩으로 넘어가던 버그</h3>
+        <dl>
+          <dt>원인</dt><dd>뒤통수를 맞는 순간(<code>OnBackHit</code>) 바로 엔딩 씬을 불러, 넉다운 연출이 재생될 틈이 없었습니다.</dd>
+          <dt>해결</dt><dd>"엔딩은 넉다운 연출이 다 끝난 뒤에만 부른다." 엔딩 호출을 넉다운 연출 코루틴(<code>PlayKnockDownRoutine</code>)의 끝으로 옮겼습니다.</dd>
+        </dl>
+        <div class="result"><b>맞는 순간 엔딩</b><span class="arrow">→</span><b>컷씬 1.8초 · 쓰러짐 0.3초 + 0.9초가 끝난 뒤 엔딩</b></div>
+        <div class="role">발견 · 고칠 자리: 저(플레이 테스트) · 수정 코드: AI · 확인: 저</div>
+      </div>
+
+      <div class="case">
+        <h3><span class="no">사례 3</span>로그로 찾은 회피 각도 식 오류 — 적이 벽에 끼이는 원인</h3>
+<pre class="code" style="font-size:6.8pt;margin:.6mm 0 1.2mm"><span class="c">// EnemyStateManager.MoveWithAvoidance (144~145행)</span>
+<span class="c">// 예) 0, 30, -30... 순서로 각도 계산</span>
+<span class="k">float</span> angle = AvoidanceAngle * (i % 2 == 0 ? i / 2 : -(i / 4 + 1));</pre>
+        <table class="angles">
+          <tr><th>살피는 순서</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>의도한 각도</td><td>0°</td><td>30°</td><td>-30°</td><td>60°</td><td class="x">-60°</td></tr>
+          <tr><td>로그에 찍힌 각도</td><td>0°</td><td>-30°</td><td>30°</td><td class="x">-30°</td><td>60°</td></tr>
+        </table>
+        <p style="font-size:7.2pt;margin-top:1mm">주석이 아니라 찍힌 값으로 확인했습니다. 재현 시험에서 -60° 쪽만 비우면 막힌 원래 방향(0°)을 골랐습니다.</p>
+        <div class="todo"><b>상태: 원인 확인 · 미수정</b> — A* 길찾기로 바꿀 계획입니다(상세 문서 8-3).</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>2 / 3</span></div>
+</section>
+
+<!-- ======================= 3쪽 ======================= -->
+<section class="page" id="p3">
+  <div class="sec-h">
+    <span class="kicker">대표 프로젝트 2</span><h2>슬라임 카드샵 VR</h2>
+    <span class="meta">1인 · Meta Quest · 2026-11-16 ~ 11-23 · Unity 6000.3 · XR Interaction Toolkit 3.5 ·
+      <a href="https://github.com/KooHoo-Dev/3rd-xr-project-pinkshield">KooHoo-Dev/3rd-xr-project-pinkshield</a></span>
+  </div>
+  <div class="slime">
+    <div class="col" style="gap:2mm">
+      <div class="flow">
+        <div class="node core"><b>하루 진행 (GameFlow)</b>단계를 바꾸는 곳은 여기 하나</div>
+        <div class="ar">PhaseChanged<br>──▶</div>
+        <div class="node"><b>단계마다 일하는 클래스</b>손님 · 도둑 · 카드 공개 연출이 알림을 듣고 스스로 움직입니다</div>
+        <div class="node iface"><b>값은 에셋에</b><code>RarityTable</code> · <code>EconomyConfig</code></div>
+      </div>
+      <div>
+        <div class="code-h"><b>코드 ② 순간이동은 Transform과 Rigidbody를 함께</b><span>CardRevealView.Teleport 234~242행</span></div>
+<pre class="code"><span class="c">// Transform과 Rigidbody를 함께 옮겨, 보간이 옛 위치로 덮어쓰지 않게 합니다.</span>
+<span class="k">void</span> Teleport(Vector3 position, Quaternion rotation)
+{
+    transform.SetPositionAndRotation(position, rotation);
+    <span class="k">if</span> (body != <span class="k">null</span>)
+    {
+        body.position = position;
+        body.rotation = rotation;
+    }
+}</pre>
+      </div>
+    </div>
+    <div class="col" style="gap:2mm">
+      <div class="case" style="padding:1.8mm 2.6mm">
+        <h3><span class="no">버그</span>카드 묶음이 눈앞이 아니라 옛 자리로 튀던 문제 (3번 중 1번)</h3>
+        <dl>
+          <dt>찾기</dt><dd>AI가 Transform과 Rigidbody 위치를 프레임마다 찍는 진단 로그를 넣었고, 제가 그 빌드로 재현해 로그를 받았습니다.</dd>
+          <dt>원인</dt><dd>Rigidbody 보간이 매 프레임 물리 위치를 Transform에 다시 써, 연출 코드가 옮긴 위치를 옛 위치로 덮어썼습니다.</dd>
+          <dt>결과</dt><dd>스크립트로만 움직이는 카드의 보간을 끄고 함께 옮기게 고쳤습니다. 시연 테스트에서 여러 번 연속 개봉해도 눈앞에 나왔습니다.</dd>
+        </dl>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>8일</b><span>기획부터 Quest 빌드까지</span></div>
+        <div class="stat"><b>416개</b><span>EditMode 테스트 통과</span></div>
+        <div class="stat"><b>$235→$83</b><span>상자 하나를 다 팔 때 수익</span></div>
+        <div class="stat"><b>−46%→+4%</b><span>가구를 다 산 점수</span></div>
+      </div>
+      <div class="mute" style="font-size:6.6pt">경제 규칙은 설계 단계 시뮬레이션(7일 × 3,000판)으로 정하고, 실제 규칙 코드로 7일 × 400판을 돌리는 EditMode 테스트를 두었습니다. 결정 기록 44건.</div>
+    </div>
+  </div>
+
+  <div class="sec-h" style="margin-top:.6mm">
+    <span class="kicker">대표 프로젝트 3</span><h2>팀 협업 · 과제 — HIVE PURGE · Escape for Freedom · WeGotOne</h2>
+  </div>
+  <div class="team">
+    <div class="col" style="gap:2mm">
+      <div>
+        <div class="code-h"><b>코드 ③ HIVE PURGE — 보급 다섯 단계 낙하 검사</b><span>SupplyDropper.TryFindGroundPoint 231~278행 발췌 · 슬라이드 <span class="nw">#s=d-drop-code</span></span></div>
+<pre class="code"><span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; MaxPositionTries; i++)   <span class="c">// 최대 30번 다시 뽑기</span>
+{
+    <span class="c">// … 후보 위치를 받아 위에서 아래로 레이캐스트 …</span>
+    <span class="k">if</span> ((allowedLayers &amp; (1 &lt;&lt; hit.collider.gameObject.layer)) == 0) { wrongLayer++; <span class="k">continue</span>; } <span class="c">// ① Ground인가</span>
+    <span class="k">if</span> (hit.point.y &gt; maxHeight)   { tooHigh++;  <span class="k">continue</span>; }   <span class="c">// ② 발 + 5m 이하</span>
+    <span class="k">if</span> (hit.normal.y &lt; minNormalY) { tooSteep++; <span class="k">continue</span>; }   <span class="c">// ③ 경사 25° 이하</span>
+    <span class="k">if</span> (useNavMesh)
+    {
+        <span class="k">if</span> (NavMesh.SamplePosition(hit.point, <span class="k">out var</span> dropNav, NavMeshSnapDistance, NavMesh.AllAreas) == <span class="k">false</span>)
+        { offNavMesh++; <span class="k">continue</span>; }                            <span class="c">// ④ NavMesh 위</span>
+        <span class="k">if</span> (NavMesh.CalculatePath(playerNav.position, dropNav.position, NavMesh.AllAreas, path) == <span class="k">false</span>
+            || path.status != NavMeshPathStatus.PathComplete)
+        { unreachable++; <span class="k">continue</span>; }                           <span class="c">// ⑤ 걸어서 갈 수 있나</span>
+    }
+    groundPoint = hit.point;
+    <span class="k">return true</span>;
+}</pre>
+      </div>
+      <div>
+        <div class="code-h"><b>코드 ④ Escape for Freedom — 갈 수 없는 공은 쫓지 않는 고양이</b><span>CatController.TrySetDestination 210~239행 발췌 · <span class="nw">#s=d-cat-code</span></span></div>
+<pre class="code"><span class="k">if</span> (NavMesh.SamplePosition(destination, <span class="k">out</span> NavMeshHit hit, SampleDistance, agent.areaMask) == <span class="k">false</span>)
+    <span class="k">return false</span>;                                   <span class="c">// 근처에 NavMesh 없음</span>
+<span class="k">if</span> (Mathf.Abs(hit.position.y - spawnPosition.y) &gt; maxHeightDifference)
+    <span class="k">return false</span>;                                   <span class="c">// 다른 층은 가지 않음</span>
+<span class="k">if</span> (agent.CalculatePath(hit.position, path) == <span class="k">false</span> || path.status != NavMeshPathStatus.PathComplete)
+    <span class="k">return false</span>;                                   <span class="c">// 닫힌 문 뒤처럼 길이 끊긴 곳</span>
+<span class="k">return</span> agent.SetPath(path);</pre>
+      </div>
+    </div>
+    <div class="box notes">
+      <div class="item">
+        <h3>HIVE PURGE <span class="mute" style="font-weight:500">· 4인 팀 · 보급 · 사운드 · 강화 · 맵 담당</span></h3>
+        <p>보급이 지형 · 높은 건물 위 · 맵 밖에 떨어져 <span class="num">10개 중 2~3개</span>를 줍지 못했습니다. 다섯 단계 검사를 넣은 뒤 <span class="num">0개</span>가 되었습니다.</p>
+        <p style="margin-top:.8mm">사운드는 <code>MonsterSpawnedEvent</code>를 구독해 몬스터에 이미터를 실행 중에 붙여, 다른 팀원 코드를 고치지 않고 <span class="num">25종</span>을 넣었습니다(<span class="nw">#s=d-emitter-code</span>). <b>놓친 것</b>: 사운드 코드가 팀 규칙과 달리 보스 · 플레이어 클래스를 직접 참조합니다. 다음에는 파트 경계를 넘는 참조를 코드 리뷰에서 함께 확인합니다.</p>
+      </div>
+      <div class="item">
+        <h3>Escape for Freedom <span class="mute" style="font-weight:500">· 1인 · 레벨 디자인 과제</span></h3>
+        <p>결과 화면의 낙하 횟수가 늘지 않는 버그를 플레이 테스트에서 찾았습니다. 바닥 리셋이 낙하 대신 타격 횟수(<code>RecordMove</code>)를 세고 있었고, <code>RecordFall</code>로 바뀌었습니다(커밋 <code>8243d89</code>, <span class="nw">#s=d-fall-fix-code</span>). 버그는 제가 찾고, 수정은 AI에게 요청했습니다.</p>
+      </div>
+      <div class="item">
+        <h3>WeGotOne <span class="mute" style="font-weight:500">· 4인 팀 · 물고기 AI · 레벨 디자인 담당</span></h3>
+        <p>물고기 상태 6종(<code>IFishState</code>) 위에 팀원들이 상어 · 문어 · 해마 같은 종류를 더했습니다. 감지를 센서로 빼 <code>FishMovement</code>를 <span class="num">428줄 → 352줄</span>로 줄였습니다.</p>
+        <div class="result" style="margin-top:1mm">물고기 관련 버그 <b>2차 빌드 테스트 21건 중 16건</b><span class="arrow">→</span><b>3차 11건 중 1건</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>3 / 3</span></div>
+</section>
+
+<script>
+// 점검용: 쪽마다 넘침을 재서 #pf-check에 적습니다(headless --dump-dom으로 읽음).
+window.addEventListener('load', () => setTimeout(() => {
+  const out = [...document.querySelectorAll('.page')].map(p => {
+    const r = p.getBoundingClientRect(); let over = [];
+    p.querySelectorAll('*').forEach(el => {
+      const b = el.getBoundingClientRect();
+      if (b.width && (b.bottom > r.bottom - 26 && !el.closest('.foot') || b.right > r.right + 0.5)) over.push((el.className || el.tagName) + ':' + Math.round(b.bottom - r.bottom));
+      if (el.tagName === 'PRE' && el.scrollWidth > el.clientWidth + 1) over.push('pre-x:' + (el.scrollWidth - el.clientWidth));
+    });
+    return p.id + ' ' + Math.round(r.height) + ' ' + over.filter(s => !s.startsWith('foot')).slice(0, 12).join(',');
+  });
+  const imgs = [...document.images].filter(i => !i.naturalWidth).map(i => i.src);
+  const d = document.createElement('pre'); d.id = 'pf-check'; d.style.display = 'none';
+  d.textContent = out.join('\n') + '\nbroken:' + imgs.join(',') + '\nfonts:' + document.fonts.check('10pt Pretendard') + ',' + document.fonts.check('10pt D2Coding') + ',' + document.fonts.check('10pt "Lucida Console"');
+  document.body.appendChild(d);
+}, 1500));
+</script>
+</body>
+</html>

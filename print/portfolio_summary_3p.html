@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>윤건우 — Unity Client Programmer 포트폴리오</title>
+<title>윤건우 — Unity Game Developer 포트폴리오 요약</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/d2coding@1.3.2/d2coding-subset.css">
 <style>
@@ -19,6 +19,7 @@
   --code-cm: #A6A8B4;   /* --t-muted   코드 주석 · 배너 보조 글자 */
   /* 종이 인쇄용으로 위 값에서 만든 값 */
   --ac-soft: #FDE8E9;   /* 강조 빨강 10% */
+  --ac-ink: #C8141B;    /* 종이 위 빨간 글자 — 강조 빨강을 진하게(흰 바탕 5.9:1 · 옅은 빨강 바탕 5.0:1) */
   --code-k: #FF7A7F;    /* 강조 빨강을 밝게 — 남색 위 키워드 */
   --mute: #6B6F80; --line: #E1E3EA; --bg2: #F4F5F8;
   --code-bg: var(--navy);
@@ -34,13 +35,13 @@ a { color: inherit; text-decoration: none; }
   font-size: 6.4pt; color: var(--mute); }
 h2 { font-size: 9.6pt; font-weight: 800; letter-spacing: -0.01em; }
 h3 { font-size: 8.6pt; font-weight: 700; }
-.kicker { font-size: 6.6pt; font-weight: 700; color: var(--ac); letter-spacing: .08em; text-transform: uppercase; }
+.kicker { font-size: 6.6pt; font-weight: 700; color: var(--ac-ink); letter-spacing: .08em; text-transform: uppercase; }
 .box { border: 0.3mm solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; background: #fff; }
 .soft { background: var(--bg2); border-color: transparent; }
 .tag { display: inline-block; font-size: 6.4pt; font-weight: 700; padding: .25mm 1.4mm; border-radius: 1mm;
-  background: var(--ac-soft); color: var(--ac); margin-right: 1mm; white-space: nowrap; }
+  background: var(--ac-soft); color: var(--ac-ink); margin-right: 1mm; white-space: nowrap; }
 .tag.g { background: var(--bg2); color: var(--sub); }
-.num { font-weight: 800; color: var(--ac); }
+.num { font-weight: 800; color: var(--ac-ink); }
 .mute { color: var(--mute); }
 .nw { white-space: nowrap; }
 code, .mono { font-family: 'Lucida Console', D2Coding, monospace; font-size: .94em; font-variant-ligatures: none; }
@@ -62,18 +63,19 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
 /* ---------- 1쪽 ---------- */
 .hero { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 2.6mm; border-bottom: 0.6mm solid var(--ink); }
 .hero h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-.hero .role { font-size: 11pt; font-weight: 700; color: var(--ac); margin-top: 1mm; }
+.hero .role { font-size: 11pt; font-weight: 700; color: var(--ac-ink); margin-top: 1mm; }
+.hero .slogan { font-size: 9.4pt; font-weight: 700; color: var(--sub); margin-top: .8mm; }
 .hero .links { text-align: right; font-size: 7.4pt; line-height: 1.6; color: var(--sub); }
 .hero .links b { color: var(--ink); display: inline-block; width: 15mm; text-align: left; font-weight: 700; }
 .p1-mid { display: grid; grid-template-columns: 1.32fr 1fr; gap: 3.2mm; }
 .ev { display: grid; grid-template-columns: 19mm 1fr; gap: .9mm 2mm; align-items: start; }
-.ev dt { font-size: 7pt; font-weight: 800; color: var(--ac); padding-top: .2mm; }
+.ev dt { font-size: 7pt; font-weight: 800; color: var(--ac-ink); padding-top: .2mm; }
 .ev dd { font-size: 7.6pt; }
 .ev dd + dt { border-top: 0.25mm dashed var(--line); padding-top: 1.1mm; }
 .ev dt + dd { }
 .ev dd .tag { font-size: 5.8pt; }
 .rule { display: flex; gap: 2.4mm; align-items: center; }
-.rule .big { font-size: 15pt; font-weight: 800; color: var(--ac); line-height: 1; white-space: nowrap; }
+.rule .big { font-size: 15pt; font-weight: 800; color: var(--ac-ink); line-height: 1; white-space: nowrap; }
 .logt td { font-size: 7.2pt; }
 .logt td:first-child { font-weight: 700; white-space: nowrap; }
 .ai-line { margin-top: 2mm; border-left: 1mm solid var(--ac); padding: 1.2mm 2.4mm; background: var(--ac-soft); font-size: 7.8pt; font-weight: 600; }
@@ -98,7 +100,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
 .node b { display: block; font-size: 7.6pt; }
 .node.core { border-color: var(--ac); background: var(--ac-soft); }
 .node.iface { border-style: dashed; border-color: var(--ac); }
-.down { text-align: center; font-size: 6.4pt; color: var(--ac); font-weight: 700; line-height: 1.2; padding: .4mm 0; }
+.down { text-align: center; font-size: 6.4pt; color: var(--ac-ink); font-weight: 700; line-height: 1.2; padding: .4mm 0; }
 .states { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: .4mm; }
 .states span { font-size: 6.6pt; padding: .3mm 1.3mm; border-radius: 1mm; background: #fff; border: 0.25mm solid var(--line); }
 .side { display: flex; flex-direction: column; gap: 1.6mm; justify-content: center; }
@@ -106,14 +108,14 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
 .side .node b { font-size: 7pt; }
 .case { border: 0.3mm solid var(--line); border-radius: 2mm; padding: 2.2mm 2.8mm; }
 .case h3 { display: flex; gap: 1.6mm; align-items: baseline; margin-bottom: 1mm; }
-.case h3 .no { color: var(--ac); font-size: 7pt; font-weight: 800; white-space: nowrap; }
+.case h3 .no { color: var(--ac-ink); font-size: 7pt; font-weight: 800; white-space: nowrap; }
 .case dl { display: grid; grid-template-columns: 10mm 1fr; gap: .5mm 1.6mm; font-size: 7.3pt; }
 .case dt { font-weight: 700; color: var(--sub); }
 .result { display: flex; gap: 2mm; align-items: center; margin-top: 1.2mm; padding: 1.2mm 2mm; background: var(--bg2); border-radius: 1.2mm; font-size: 7.2pt; }
-.result .arrow { font-weight: 800; color: var(--ac); }
+.result .arrow { font-weight: 800; color: var(--ac-ink); }
 .angles td, .angles th { text-align: center; padding: .7mm 1mm; font-size: 7pt; }
 .angles th:first-child, .angles td:first-child { text-align: left; }
-.angles .x { color: var(--ac); font-weight: 800; }
+.angles .x { color: var(--ac-ink); font-weight: 800; }
 .todo { margin-top: 1.2mm; border: 0.3mm dashed var(--mute); border-radius: 1.2mm; padding: 1.1mm 2mm; font-size: 7pt; color: var(--sub); }
 .role { font-size: 6.6pt; color: var(--mute); margin-top: .8mm; }
 
@@ -121,16 +123,19 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
 .sec-h { display: flex; align-items: baseline; gap: 2.4mm; padding-bottom: 1.2mm; border-bottom: 0.4mm solid var(--ink); }
 .sec-h h2 { font-size: 11.4pt; }
 .sec-h .meta { font-size: 7pt; color: var(--sub); }
-.sec-h .meta a { color: var(--ac); }
+.flowline { font-size: 7.6pt; color: var(--sub); margin-top: 1.2mm; }
+.flowline b { color: var(--ac-ink); font-weight: 800; margin-right: .6mm; }
+.flowline .arrow { color: var(--mute); margin: 0 1mm; }
+.sec-h .meta a { color: var(--ac-ink); }
 .slime { display: grid; grid-template-columns: 1fr 1.08fr; gap: 3.4mm; }
 .flow { display: flex; align-items: center; gap: 1.4mm; font-size: 6.8pt; }
 .flow .node { padding: 1mm 1.6mm; flex: 1 1 0; min-width: 0; }
 .flow .node.core { flex: 0 0 34mm; }
 .flow .node.iface { flex: 0 0 33mm; }
-.flow .ar { color: var(--ac); font-weight: 800; white-space: nowrap; font-size: 6.4pt; text-align: center; line-height: 1.15; }
+.flow .ar { color: var(--ac-ink); font-weight: 800; white-space: nowrap; font-size: 6.4pt; text-align: center; line-height: 1.15; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; }
 .stat { background: var(--bg2); border-radius: 1.4mm; padding: 1.3mm 1.8mm; }
-.stat b { display: block; font-size: 10.4pt; font-weight: 800; color: var(--ac); line-height: 1.15; white-space: nowrap; }
+.stat b { display: block; font-size: 10.4pt; font-weight: 800; color: var(--ac-ink); line-height: 1.15; white-space: nowrap; }
 .stat span { font-size: 6.4pt; color: var(--sub); }
 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
 .ba figure { position: relative; }
@@ -168,7 +173,8 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     <div>
       <div class="kicker">Portfolio · 2026</div>
       <h1>윤건우</h1>
-      <div class="role">Unity Client Programmer</div>
+      <div class="role">Unity Game Developer</div>
+      <div class="slogan">AI와 역할을 나눠, 기획부터 플레이 테스트까지 게임을 끝까지 만드는 유니티 개발자</div>
     </div>
     <div class="links">
       <div><b>GitHub</b><a href="https://github.com/pinkshield">github.com/pinkshield</a></div>
@@ -178,10 +184,33 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     </div>
   </header>
 
+  <div class="box" style="padding:2mm 3mm">
+    <div class="kicker" style="margin-bottom:1mm">① 문제 정의 — 플레이에서 찾은 문제로 시작합니다</div>
+    <table class="idx">
+      <tr><th style="width:27mm"></th><th style="width:40mm">프로젝트</th><th>문제 → 설계</th><th style="width:62mm">결과</th></tr>
+      <tr><td><img src="../src/1-watch-your-back/images/플레이사진.png" alt=""></td>
+        <td><div class="t">뒤통수를 조심해</div><span class="mute">1인 · 2D 잠입 액션 · 2쪽</span></td>
+        <td>"한 대 맞으면 끝"이라 누가 먼저 때렸는지가 정확해야 했습니다 → 공통 매니저(<code>EnemyStateManager</code>) + 상태 클래스 7종</td>
+        <td>AI 리뷰 9건 중 <span class="num">2건 로그 · 3건 코드</span>로 확인</td></tr>
+      <tr><td><img src="../src/6-slime-cardshop-vr/images/pack-mallang.png" alt=""></td>
+        <td><div class="t">슬라임 카드샵 VR</div><span class="mute">1인 · Meta Quest · 3쪽</span></td>
+        <td>7일 만에 7,000달러가 모이는 경제 → 시뮬레이션으로 원인을 찾아 "팩을 다 팔면 조금 손해"로, 단계 알림(<code>PhaseChanged</code>) 구조</td>
+        <td><span class="num">8일</span> · 테스트 <span class="num">416개</span> · 상자 수익 <span class="num">$235 → $83</span></td></tr>
+      <tr><td><img src="../src/4-team-even/images/gameplay-crowd.png" alt=""></td>
+        <td><div class="t">HIVE PURGE</div><span class="mute">4인 팀 · 3D 슈터 · 3쪽</span></td>
+        <td>"맵이 너무 크다"는 피드백 → 면적 1/4, "높은 곳 이점 없음" 원칙을 보급 다섯 단계 낙하 검사(NavMesh 경로)에도</td>
+        <td>못 줍는 보급 <span class="num">10개 중 2~3개 → 0개</span></td></tr>
+      <tr><td><img src="../src/2-teamproject-hs/images/fish-struggle.gif" alt=""></td>
+        <td><div class="t">WeGotOne · Escape for Freedom</div><span class="mute">4인 팀 · 1인 과제 · 3쪽</span></td>
+        <td>물고기 상태 6종 · 저항도 메서드 / 갈 수 없는 공을 거르는 고양이 도달 판정 · 낙하 횟수 버그</td>
+        <td>물고기 버그 <span class="num">21건 중 16건 → 11건 중 1건</span></td></tr>
+    </table>
+  </div>
+
   <div class="p1-mid">
     <div class="box">
-      <div class="kicker">C# · Unity 핵심 역량</div>
-      <h2 style="margin:.4mm 0 1.8mm">코드에서 확인할 수 있는 근거</h2>
+      <div class="kicker">② 설계 · 구현</div>
+      <h2 style="margin:.4mm 0 1.8mm">구조를 정하고, 코드로 보여 드립니다</h2>
       <dl class="ev">
         <dt>생명주기<br>· 이벤트</dt>
         <dd>지형 충돌 이벤트를 잡힘 상태에 들어갈 때 구독하고 나갈 때 해제해, 다른 상태에서는 저항도가 깎이지 않게 했습니다. <span class="tag g">WeGotOne</span><br>
@@ -200,8 +229,8 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     </div>
 
     <div class="box soft">
-      <div class="kicker">문제 해결 · 엔지니어링 원칙</div>
-      <h2 style="margin:.4mm 0 1.8mm">규칙을 세우고, 로그와 숫자로 닫습니다</h2>
+      <div class="kicker">③ 검증</div>
+      <h2 style="margin:.4mm 0 1.8mm">규칙을 세우고, 플레이 · 로그 · 숫자로 닫습니다</h2>
       <div class="rule">
         <div class="big">300줄</div>
         <div style="font-size:7.5pt">카드 공개 연출(<code>CardRevealer</code>)이 최대 <span class="num">1,044줄</span>까지 커진 것을 보고 규칙을 세웠습니다. 300줄을 넘으면 맡은 일인지 확인하고, 400줄을 넘으면 나눌지 묻습니다. 지금은 <span class="num">398줄 + 부품 5개</span>입니다. <span class="tag g">슬라임 카드샵 VR</span></div>
@@ -217,36 +246,14 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     </div>
   </div>
 
-  <div class="box" style="padding:2mm 3mm">
-    <div class="kicker" style="margin-bottom:1mm">핵심 프로젝트 4선</div>
-    <table class="idx">
-      <tr><th style="width:27mm"></th><th style="width:40mm">프로젝트</th><th>클라이언트 근거</th><th style="width:62mm">숫자</th></tr>
-      <tr><td><img src="../src/1-watch-your-back/images/플레이사진.png" alt=""></td>
-        <td><div class="t">뒤통수를 조심해</div><span class="mute">1인 · 2D 잠입 액션 · 2쪽</span></td>
-        <td>공통 매니저(<code>EnemyStateManager</code>) + 상태 클래스 7종, BoxCast 장애물 회피, 4방향 시야·공격 박스</td>
-        <td>AI 리뷰 9건 중 <span class="num">2건 로그 · 3건 코드</span>로 확인</td></tr>
-      <tr><td><img src="../src/6-slime-cardshop-vr/images/pack-mallang.png" alt=""></td>
-        <td><div class="t">슬라임 카드샵 VR</div><span class="mute">1인 · Meta Quest · 3쪽</span></td>
-        <td>단계 알림(<code>PhaseChanged</code>) 구조, Rigidbody 보간 버그, ScriptableObject 값 분리</td>
-        <td><span class="num">8일</span> · 테스트 <span class="num">416개</span> · 상자 수익 <span class="num">$235 → $83</span></td></tr>
-      <tr><td><img src="../src/4-team-even/images/gameplay-crowd.png" alt=""></td>
-        <td><div class="t">HIVE PURGE</div><span class="mute">4인 팀 · 3D 슈터 · 3쪽</span></td>
-        <td>보급 다섯 단계 낙하 검사(NavMesh 경로), EventBus로 몬스터 사운드 자동 부착</td>
-        <td>못 줍는 보급 <span class="num">10개 중 2~3개 → 0개</span></td></tr>
-      <tr><td><img src="../src/2-teamproject-hs/images/fish-struggle.gif" alt=""></td>
-        <td><div class="t">WeGotOne · Escape for Freedom</div><span class="mute">4인 팀 · 1인 과제 · 3쪽</span></td>
-        <td>물고기 상태 6종 · 저항도 메서드 / 갈 수 없는 공을 거르는 고양이 도달 판정 · 낙하 횟수 버그</td>
-        <td>물고기 버그 <span class="num">21건 중 16건 → 11건 중 1건</span></td></tr>
-    </table>
-  </div>
-  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>1 / 3</span></div>
+  <div class="foot"><span>윤건우 · Unity Game Developer</span><span>1 / 3</span></div>
 </section>
 
 <!-- ======================= 2쪽 ======================= -->
 <section class="page" id="p2">
   <div class="banner">
     <div>
-      <div class="kicker" style="color:var(--ac)">대표 프로젝트 1 · 상태 머신 설계와 디버깅</div>
+      <div class="kicker" style="color:var(--code-k)">대표 프로젝트 1 · 문제 정의 → 상태 설계 → 로그 검증</div>
       <h1>뒤통수를 조심해 <span style="font-size:10pt;font-weight:600;color:var(--code-cm)">Watch Your Back</span></h1>
       <div class="meta">1인 개발(픽셀아트: 아내) · 2026-06-15 ~ 07-07 (기획 1주 · 개발 2주) · Unity 6000.3.15f1 · C#<br>GitHub <a href="https://github.com/KooHoo-Dev/3rd-2D-Project-pinkshield">KooHoo-Dev/3rd-2D-Project-pinkshield</a>
         · 상세 문서 <a href="https://pinkshield.github.io/portfolio/doc.html?p=1-watch-your-back">pinkshield.github.io/portfolio/doc.html?p=1-watch-your-back</a></div>
@@ -259,7 +266,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
   <div class="two">
     <div class="col">
       <div class="box">
-        <div class="kicker">구조</div>
+        <div class="kicker">설계</div>
         <h2 style="margin:.3mm 0 1.6mm">공통 매니저 하나에 상태만 바꿔 끼웁니다</h2>
         <div class="arch">
           <div>
@@ -301,6 +308,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     </div>
 
     <div class="col">
+      <div class="kicker" style="margin-bottom:-1.8mm">검증 — 플레이와 로그로 찾은 버그 3건</div>
       <div class="case">
         <h3><span class="no">사례 1</span>적을 쓰러뜨렸는데 플레이어도 쓰러지던 버그</h3>
         <dl>
@@ -336,7 +344,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
       </div>
     </div>
   </div>
-  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>2 / 3</span></div>
+  <div class="foot"><span>윤건우 · Unity Game Developer</span><span>2 / 3</span></div>
 </section>
 
 <!-- ======================= 3쪽 ======================= -->
@@ -346,6 +354,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     <span class="meta">1인 · Meta Quest · 2026-11-16 ~ 11-23 · Unity 6000.3 · XR Interaction Toolkit 3.5 ·
       <a href="https://github.com/KooHoo-Dev/3rd-xr-project-pinkshield">KooHoo-Dev/3rd-xr-project-pinkshield</a></span>
   </div>
+  <div class="flowline"><b>문제</b> 7일 만에 7,000달러가 모였습니다 <span class="arrow">→</span> <b>설계</b> Claude 시뮬레이션으로 원인을 확인했습니다 <span class="arrow">→</span> <b>검증</b> 상자 하나를 다 팔 때 수익 $235 → $83</div>
   <div class="slime">
     <div class="col" style="gap:2mm">
       <div class="flow">
@@ -426,7 +435,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
     <div class="box notes">
       <div class="item">
         <h3>HIVE PURGE <span class="mute" style="font-weight:500">· 4인 팀 · 보급 · 사운드 · 강화 · 맵 담당</span></h3>
-        <p>보급이 지형 · 높은 건물 위 · 맵 밖에 떨어져 <span class="num">10개 중 2~3개</span>를 줍지 못했습니다. 다섯 단계 검사를 넣은 뒤 <span class="num">0개</span>가 되었습니다.</p>
+        <p>1차 빌드 피드백으로 맵 면적을 1/4로 줄였습니다. 보급이 지형 · 높은 건물 위 · 맵 밖에 떨어져 <span class="num">10개 중 2~3개</span>를 줍지 못했습니다. 다섯 단계 검사를 넣은 뒤 <span class="num">0개</span>가 되었습니다.</p>
         <p style="margin-top:.8mm">사운드는 <code>MonsterSpawnedEvent</code>를 구독해 몬스터에 이미터를 실행 중에 붙여, 다른 팀원 코드를 고치지 않고 <span class="num">25종</span>을 넣었습니다(<span class="nw">#s=d-emitter-code</span>). <b>놓친 것</b>: 사운드 코드가 팀 규칙과 달리 보스 · 플레이어 클래스를 직접 참조합니다. 다음에는 파트 경계를 넘는 참조를 코드 리뷰에서 함께 확인합니다.</p>
       </div>
       <div class="item">
@@ -440,7 +449,7 @@ th { font-size: 6.8pt; color: var(--sub); font-weight: 700; background: var(--bg
       </div>
     </div>
   </div>
-  <div class="foot"><span>윤건우 · Unity Client Programmer</span><span>3 / 3</span></div>
+  <div class="foot"><span>윤건우 · Unity Game Developer</span><span>3 / 3</span></div>
 </section>
 
 <script>

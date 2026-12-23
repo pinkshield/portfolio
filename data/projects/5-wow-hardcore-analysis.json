@@ -474,7 +474,7 @@
         "lead": null,
         "sectionPath": ["6. AI 협업", "6-1. 장마다 AI가 한 것과 제가 한 것"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "장|AI(Claude)가 한 것|제가 한 것"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "장|AI(Gemini · Claude)가 한 것|제가 한 것"}]
       },
       {
         "key": "ai",
@@ -510,7 +510,7 @@
         "layout": "overview",
         "tab": "",
         "title": {"text": "6-3. 실제로 준 지시 세 가지", "verbatim": true},
-        "lead": {"text": "Claude에게 준 말 원문입니다. 무엇을 할지는 제가 정했고, 어떻게 나눌지는 Claude가 낸 안을 보고 골랐습니다.", "verbatim": true},
+        "lead": {"text": "AI에게 준 말 원문입니다. 무엇을 할지는 제가 정했고, 어떻게 나눌지는 Claude가 낸 안을 보고 골랐습니다.", "verbatim": true},
         "sectionPath": ["6. AI 협업", "6-3. 실제로 준 지시 세 가지"],
         "points": [
           {
@@ -870,7 +870,7 @@
         "lead": null,
         "sectionPath": ["6. AI 협업", "6-1. 장마다 AI가 한 것과 제가 한 것"],
         "points": [],
-        "visuals": [{"kind": "table", "n": 1, "fp": "장|AI(Claude)가 한 것|제가 한 것"}]
+        "visuals": [{"kind": "table", "n": 1, "fp": "장|AI(Gemini · Claude)가 한 것|제가 한 것"}]
       },
       {
         "key": "ai",
@@ -906,7 +906,7 @@
         "layout": "overview",
         "tab": "",
         "title": {"text": "6-3. 실제로 준 지시 세 가지", "verbatim": true},
-        "lead": {"text": "Claude에게 준 말 원문입니다. 무엇을 할지는 제가 정했고, 어떻게 나눌지는 Claude가 낸 안을 보고 골랐습니다.", "verbatim": true},
+        "lead": {"text": "AI에게 준 말 원문입니다. 무엇을 할지는 제가 정했고, 어떻게 나눌지는 Claude가 낸 안을 보고 골랐습니다.", "verbatim": true},
         "sectionPath": ["6. AI 협업", "6-3. 실제로 준 지시 세 가지"],
         "points": [
           {
